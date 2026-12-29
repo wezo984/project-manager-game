@@ -9,6 +9,11 @@ const app = $('#app'), backBtn = $('#backBtn');
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* نسخة من السؤال بخيارات مخلوطة عشوائيًا؛ مؤشر الصحيحة يتبع النص، والترتيب ثابت طوال العرض والمراجعة */
+function shuffledQuestion(q) {
+  const order = shuffle((q.options || []).map((_, i) => i));
+  return Object.assign({}, q, { options: order.map(i => q.options[i]), correct: order.indexOf(q.correct) });
+}
 function seededShuffle(a, seed) { a = a.slice(); let s = seed >>> 0; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* ---------- الحفظ ---------- */
@@ -101,11 +106,11 @@ function pickExam(mode) {
     const sched = shuffle(psp.filter(q => !plan.includes(q) && isScheduling(q))).slice(0, 83);
     let qs = plan.concat(sched);
     if (qs.length < 119) qs = qs.concat(shuffle(psp.filter(q => !qs.includes(q))).slice(0, 119 - qs.length));
-    return qs;
+    return qs.map(shuffledQuestion);
   }
-  if (mode === 'quick') return shuffle(psp.length >= 30 ? psp : QUESTIONS).slice(0, 30);
+  if (mode === 'quick') return shuffle(psp.length >= 30 ? psp : QUESTIONS).slice(0, 30).map(shuffledQuestion);
   const d = new Date(); const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-  return seededShuffle(QUESTIONS, seed).slice(0, 10);
+  return seededShuffle(QUESTIONS, seed).slice(0, 10).map(shuffledQuestion);
 }
 const MODE_INFO = {
   full: { name: 'محاكاة PSP كاملة', minutes: 300, memo: true },
@@ -257,7 +262,7 @@ function trainingSetup() {
   const upd = () => { $('#trainCount').textContent = 'المتاح بهذا الاختيار: ' + pool().length + ' سؤالًا.'; $('#trainStart').disabled = !pool().length; };
   app.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { train.source = b.dataset.src; trainingSetup(); });
   app.querySelectorAll('[data-dom]').forEach(b => b.onclick = () => { train.domain = b.dataset.dom; trainingSetup(); });
-  $('#trainStart').onclick = () => { train.qs = shuffle(pool()); train.idx = 0; train.ok = 0; renderTrain(); };
+  $('#trainStart').onclick = () => { train.qs = shuffle(pool()).map(shuffledQuestion); train.idx = 0; train.ok = 0; renderTrain(); };
   upd();
 }
 function renderTrain() {
@@ -336,7 +341,7 @@ function mistakesScreen() {
   if (r) r.onclick = () => {
     const ids = new Set(S.mistakes.map(m => m.id));
     const pool = QUESTIONS.filter(q => ids.has(q.id));
-    train.qs = shuffle(pool.length ? pool : S.mistakes.map(m => ({ id: m.id, stem: m.stem, options: m.options, correct: m.correct, explanation: m.explanation, source: m.source, domain: m.domain })));
+    train.qs = shuffle(pool.length ? pool : S.mistakes.map(m => ({ id: m.id, stem: m.stem, options: m.options, correct: m.correct, explanation: m.explanation, source: m.source, domain: m.domain }))).map(shuffledQuestion);
     train.idx = 0; train.ok = 0; renderTrain();
   };
 }
@@ -371,7 +376,8 @@ function nextEvent() {
   let pool = EVENTS.filter(e => (+e.tier || 1) === tier && !sim.usedEvents.has(e.title));
   if (!pool.length) pool = EVENTS.filter(e => !sim.usedEvents.has(e.title));
   if (!pool.length) pool = EVENTS.slice();
-  sim.event = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  const picked = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  sim.event = picked ? Object.assign({}, picked, { choices: shuffle(picked.choices || []) }) : null;
   if (sim.event) sim.usedEvents.add(sim.event.title);
 }
 function ganttHtml() {
