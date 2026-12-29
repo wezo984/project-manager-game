@@ -83,6 +83,10 @@ function home() {
     <button class="action" data-go="curriculum"><span class="ico">🗺️</span><b>خريطة المناهج</b><span>PSP وPMP وSP وRMP ومجالاتها ونسبها</span></button>
     <button class="action" data-go="history"><span class="ico">📈</span><b>سجل النتائج</b><span>${S.history.length} نتيجة محفوظة على هذا الجهاز</span></button>
     <button class="action" data-go="mistakes"><span class="ico">🔁</span><b>مراجعة الأخطاء</b><span>${S.mistakes.length} سؤال أخطأت فيه مؤخرًا</span></button>
+    ${Object.values(CERT_SPECS).map(spec => `
+    <button class="action primary" data-cert-full="${spec.cert}"><span class="ico">🎓</span><b>محاكاة ${spec.cert} كاملة</b><span>${spec.totalQ} سؤالًا (${spec.scoredQ} محسوبة) — ${spec.minutes} دقيقة · بنك ${c[spec.cert]}</span></button>
+    <button class="action blue" data-cert-quick="${spec.cert}"><span class="ico">⚡</span><b>محاكاة ${spec.cert} سريعة</b><span>${spec.quickQ} سؤالًا — ${spec.quickMinutes} دقيقة</span></button>
+    <button class="action" data-cert-history="${spec.cert}"><span class="ico">📈</span><b>سجل ${spec.cert}</b><span>${S.history.filter(h => h.cert === spec.cert).length} نتيجة لهذه الشهادة</span></button>`).join('')}
     <button class="action" data-go="achievements"><span class="ico">🏅</span><b>الإنجازات</b><span>${S.achievements.length} من ${ACHIEVEMENTS.length} مفتوحة</span></button>
   </div>`, false);
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
@@ -93,6 +97,9 @@ function home() {
     else if (g === 'history') historyScreen(); else if (g === 'mistakes') mistakesScreen();
     else if (g === 'achievements') achievementsScreen();
   });
+  app.querySelectorAll('[data-cert-full]').forEach(b => b.onclick = () => startCertExam(b.dataset.certFull, true));
+  app.querySelectorAll('[data-cert-quick]').forEach(b => b.onclick = () => startCertExam(b.dataset.certQuick, false));
+  app.querySelectorAll('[data-cert-history]').forEach(b => b.onclick = () => certHistoryScreen(b.dataset.certHistory));
   const ib = $('#installBtn'); if (ib) ib.onclick = () => deferredInstall && deferredInstall.prompt();
 }
 
@@ -134,7 +141,7 @@ function tickTimer() {
   if (left <= 0) { stopTimer(); finishQuestions(); }
 }
 function renderExam() {
-  const q = exam.qs[exam.idx], info = MODE_INFO[exam.mode];
+  const q = exam.qs[exam.idx], info = exam.mode === 'cert' ? { name: CERT_SPECS[exam.cert].title + (exam.full ? ' كاملة' : ' سريعة') } : MODE_INFO[exam.mode];
   const answered = exam.answers.filter(a => a >= 0).length;
   show(`
   <div class="card">
@@ -148,6 +155,7 @@ function renderExam() {
       <button class="btn ghost" id="markBtn">${exam.marked.has(exam.idx) ? '🚩 معلّم' : '⚑ علّم للمراجعة'}</button>
       ${exam.idx < exam.qs.length - 1 ? '<button class="btn" id="nextBtn">التالي ←</button>' : '<button class="btn amber" id="finishBtn">إنهاء الأسئلة</button>'}
     </div>
+    ${exam.mode === 'cert' && exam.full && CERT_SPECS[exam.cert].breaks > exam.breaksUsed ? `<button class="btn ghost" id="breakBtn">☕ فاصل اختياري ${CERT_SPECS[exam.cert].breakMinutes} دقائق (المؤقّت يقف) — متبقٍ ${CERT_SPECS[exam.cert].breaks - exam.breaksUsed}</button>` : ''}
     ${exam.idx < exam.qs.length - 1 ? '<button class="btn amber" id="finishBtn">إنهاء وتسليم</button>' : ''}
     <div class="navdots">${exam.qs.map((_, i) => `<button data-jump="${i}" class="${exam.answers[i] >= 0 ? 'done' : ''} ${i === exam.idx ? 'cur' : ''}">${i + 1}${exam.marked.has(i) ? '🚩' : ''}</button>`).join('')}</div>
   </div>`, true);
@@ -158,6 +166,8 @@ function renderExam() {
   if (prev) prev.onclick = () => { exam.idx--; renderExam(); };
   if (next) next.onclick = () => { exam.idx++; renderExam(); };
   if (mark) mark.onclick = () => { exam.marked.has(exam.idx) ? exam.marked.delete(exam.idx) : exam.marked.add(exam.idx); renderExam(); };
+  const brk = $('#breakBtn');
+  if (brk) brk.onclick = () => { exam.breaksUsed++; exam.endsAt += CERT_SPECS[exam.cert].breakMinutes * 60000; alert('فاصل ' + CERT_SPECS[exam.cert].breakMinutes + ' دقائق — أُضيف لوقتك، خذ راحتك'); renderExam(); };
   if (fin) fin.onclick = () => {
     const left = exam.answers.filter(a => a < 0).length;
     if (left && !confirm('تبقّى ' + left + ' سؤالًا بلا إجابة. التسليم الآن؟')) return;
@@ -167,7 +177,8 @@ function renderExam() {
 }
 function finishQuestions() {
   stopTimer();
-  if (MODE_INFO[exam.mode].memo) memoScreen(); else gradeExam(null);
+  if (exam.mode === 'cert') gradeCertExam();
+  else if (MODE_INFO[exam.mode].memo) memoScreen(); else gradeExam(null);
 }
 
 /* ---------- Memo ---------- */
@@ -248,6 +259,120 @@ function gradeExam(memo) {
   exam = null;
 }
 
+
+/* ---------- محاكاة مستقلة لكل شهادة (v3.0) ---------- */
+const CERT_SPECS = {
+  PMP: { cert:'PMP', title:'PMP — إدارة المشاريع (PMI)', totalQ:180, scoredQ:170, minutes:240, breaks:2, breakMinutes:10, quickQ:45, quickMinutes:60,
+    domains:['People','Process','Business Environment'], weights:[33,41,26],
+    note:'180 سؤالًا (170 محسوبة + 10 تجريبية Pretest لا تُحتسب ولا تُميَّز) في 240 دقيقة وفاصلان اختياريان 10 دقائق — بنية PMI الحالية (ECO يوليو 2026).' },
+  SP: { cert:'SP', title:'PMI-SP — أخصائي الجدولة', totalQ:170, scoredQ:150, minutes:210, breaks:0, breakMinutes:0, quickQ:40, quickMinutes:50,
+    domains:['Schedule Strategy','Planning & Development','Monitoring & Controlling','Closeout','Stakeholder Communications'], weights:[14,31,35,6,14],
+    note:'170 سؤالًا (150 محسوبة + 20 تجريبية Pretest لا تُحتسب ولا تُميَّز) في 210 دقائق بلا فواصل مجدولة — بنية PMI المنشورة.' },
+  RMP: { cert:'RMP', title:'PMI-RMP — إدارة المخاطر', totalQ:115, scoredQ:100, minutes:150, breaks:1, breakMinutes:10, quickQ:30, quickMinutes:40,
+    domains:['Risk Strategy and Planning','Risk Identification','Risk Analysis','Risk Response','Monitor and Close Risk'], weights:[22,23,23,13,19],
+    note:'115 سؤالًا (100 محسوبة + 15 تجريبية Pretest لا تُحتسب ولا تُميَّز) في 150 دقيقة وفاصل اختياري 10 دقائق — بنية PMI المنشورة.' }
+};
+function ecoDomain(q) {
+  const d = String(q.domain || '');
+  if (q.source === 'PMP') return d.startsWith('People') ? 'People' : d.startsWith('Process') ? 'Process' : 'Business Environment';
+  if (q.source === 'SP') return d.startsWith('Schedule Strategy') ? 'Schedule Strategy' : d.startsWith('Planning') ? 'Planning & Development' : d.startsWith('Monitoring') ? 'Monitoring & Controlling' : d.startsWith('Closeout') ? 'Closeout' : 'Stakeholder Communications';
+  if (q.source === 'RMP') return d.startsWith('Risk Strategy') ? 'Risk Strategy and Planning' : d.startsWith('Risk Identification') ? 'Risk Identification' : d.startsWith('Risk Analysis') ? 'Risk Analysis' : d.startsWith('Risk Response') ? 'Risk Response' : 'Monitor and Close Risk';
+  return q.section || d;
+}
+function certAllocation(spec, n) {
+  const out = spec.weights.map(w => Math.floor(n * w / 100));
+  const frac = spec.weights.map((w, i) => n * w / 100 - out[i]);
+  let used = out.reduce((a, b) => a + b, 0);
+  while (used < n) { let best = 0; frac.forEach((f, i) => { if (f > frac[best]) best = i; }); out[best]++; frac[best] = -1; used++; }
+  return out;
+}
+function pickCertExam(cert, full) {
+  const spec = CERT_SPECS[cert];
+  const byDomain = {}; spec.domains.forEach(d => byDomain[d] = []);
+  QUESTIONS.filter(q => q.source === cert).forEach(q => byDomain[ecoDomain(q)].push(q));
+  spec.domains.forEach(d => byDomain[d] = shuffle(byDomain[d]));
+  const alloc = certAllocation(spec, full ? spec.scoredQ : spec.quickQ);
+  const picked = [], leftovers = [];
+  spec.domains.forEach((d, i) => {
+    byDomain[d].slice(0, alloc[i]).forEach(q => picked.push({ q, scored: true }));
+    byDomain[d].slice(alloc[i]).forEach(q => leftovers.push(q));
+  });
+  if (full) shuffle(leftovers).slice(0, spec.totalQ - spec.scoredQ).forEach(q => picked.push({ q, scored: false }));
+  const mixed = shuffle(picked);
+  return { qs: mixed.map(x => shuffledQuestion(x.q)), scored: mixed.map(x => x.scored) };
+}
+function startCertExam(cert, full) {
+  const spec = CERT_SPECS[cert];
+  const alloc = certAllocation(spec, full ? spec.scoredQ : spec.quickQ);
+  const dist = spec.domains.map((d, i) => '• ' + d + ' ' + spec.weights[i] + '% ≈ ' + alloc[i] + ' سؤالًا محسوبًا').join('\n');
+  const msg = (full ? spec.note : 'وضع سريع مختصر: ' + spec.quickQ + ' سؤالًا محسوبًا في ' + spec.quickMinutes + ' دقيقة بنفس نسب المجالات.')
+    + '\nتوزيع الأسئلة المحسوبة (تقريبي بأكبر باقٍ):\n' + dist
+    + '\nالأسئلة من بنك ' + cert + ' فقط بلا تكرار، وخياراتها مخلوطة. النجاح التدريبي 70% تقدير جاهزية فقط؛ PMI لا تنشر نسبة نجاح ثابتة.';
+  if (!confirm(spec.title + (full ? ' — محاكاة كاملة' : ' — محاكاة سريعة') + '\n\n' + msg + '\n\nابدأ الآن؟')) return;
+  const picked = pickCertExam(cert, full);
+  if (!picked.qs.length) { show('<div class="card"><h2>لا أسئلة متاحة</h2><button class="btn" onclick="home()">عودة</button></div>', true); return; }
+  exam = { mode: 'cert', cert, full, qs: picked.qs, scored: picked.scored, idx: 0,
+    answers: new Array(picked.qs.length).fill(-1), marked: new Set(), breaksUsed: 0,
+    endsAt: Date.now() + (full ? spec.minutes : spec.quickMinutes) * 60000, memoText: '', memoSelf: [0,0,0,0,0] };
+  renderExam();
+  timerId = setInterval(tickTimer, 1000);
+}
+function readinessText(total, weakest) {
+  if (total >= 85 && weakest >= 75) return 'جاهزية قوية (تقدير تدريبي) — حافظ على الإيقاع وراجع الأخطاء';
+  if (total >= 75 && weakest >= 65) return 'جاهز غالبًا (تقدير تدريبي) — عالج أضعف مجال قبل الحجز';
+  if (total >= 70) return 'على حدود النجاح (تقدير تدريبي) — ارفع الهامش قبل الحجز';
+  if (total >= 60) return 'قريب لكن غير جاهز بعد — خطة مذاكرة مركزة ثم إعادة محاكاة كاملة';
+  if (total >= 50) return 'في مرحلة البناء — ركّز على أساسيات المجالات الأضعف';
+  return 'بداية الطريق — ابدأ بخريطة المنهج وتدريب المجالات قبل المحاكاة الكاملة';
+}
+function gradeCertExam() {
+  const spec = CERT_SPECS[exam.cert];
+  let correct = 0, scoredTotal = 0, preCorrect = 0, preTotal = 0;
+  const byDomain = {}; spec.domains.forEach(d => byDomain[d] = { ok: 0, n: 0 });
+  exam.qs.forEach((q, i) => {
+    const ok = exam.answers[i] === q.correct;
+    if (!exam.scored[i]) { preTotal++; if (ok) preCorrect++; return; }
+    scoredTotal++; if (ok) correct++;
+    const d = ecoDomain(q); byDomain[d].n++; if (ok) byDomain[d].ok++;
+    if (!ok && exam.answers[i] >= 0) { S.mistakes = S.mistakes.filter(m => m.id !== q.id); S.mistakes.unshift({ id: q.id, stem: q.stem, options: q.options, correct: q.correct, chosen: exam.answers[i], explanation: q.explanation, source: q.source, domain: d }); }
+  });
+  S.mistakes = S.mistakes.slice(0, 100);
+  const pct = scoredTotal ? Math.round(correct / scoredTotal * 100) : 0;
+  const weak = Object.entries(byDomain).map(([d, v]) => ({ d, pct: v.n ? Math.round(v.ok / v.n * 100) : 0, ok: v.ok, n: v.n })).sort((a, b) => a.pct - b.pct);
+  const gained = correct * 5 + (exam.full ? 150 : 50) + (pct >= 70 ? 100 : 0);
+  S.points += gained; S.answered += exam.qs.length; S.correct += correct; S.examsDone++;
+  touchStreak();
+  S.history.unshift({ date: new Date().toISOString().slice(0, 10), mode: 'cert-' + exam.cert + (exam.full ? '-full' : '-quick'),
+    cert: exam.cert, name: spec.title + (exam.full ? ' كاملة' : ' سريعة'), pct, correct, total: scoredTotal, memo: null,
+    domains: weak.map(w => w.d + '=' + w.ok + '/' + w.n).join(' · ') });
+  S.history = S.history.slice(0, 100);
+  const fresh = checkAchievements(); save();
+  const cert = exam.cert;
+  show(`
+  <div class="card"><div class="bigscore"><span class="tag amber">${esc(spec.title)}</span><b>${pct}%</b>
+  <p class="muted">${pct >= 70 ? '✅ نجاح تدريبي' : '📊 دون حد النجاح التدريبي 70%'} · ${correct} صحيحة من ${scoredTotal} محسوبة${preTotal ? ' · تجريبية Pretest لا تُحتسب: ' + preCorrect + '/' + preTotal : ''} · +${gained} نقطة</p>
+  <p class="muted">🎯 ${esc(readinessText(pct, weak.length ? weak[0].pct : 100))}</p></div>
+  ${achHtml(fresh)}
+  <h3>درجة كل مجال</h3>
+  ${spec.domains.map((d, i) => { const v = byDomain[d]; const p = v.n ? Math.round(v.ok / v.n * 100) : 0;
+    return `<div class="bar-label"><span dir="auto">${esc(d)} (${spec.weights[i]}%) ${v.ok}/${v.n}</span><span>${p}%</span></div><div class="bar ${p < 60 ? 'red' : p < 75 ? 'amber' : 'green'}"><i style="width:${p}%"></i></div>`; }).join('')}
+  <h3>تحليل نقاط الضعف وخطة مذاكرة (الأضعف أولًا)</h3>
+  ${weak.map(w => `<p class="muted">• <b dir="auto">${esc(w.d)}</b> (${w.pct}%): ${w.pct < 50 ? 'ابدأ من الأساسيات: تدريب مجال مركز + مراجعة كل شرح' : w.pct < 70 ? 'تدريب مجال مركز ثم محاكاة سريعة لهذه الشهادة' : w.pct < 85 ? 'صيانة: أسئلة أسبوعية ومراجعة أخطاء فقط' : 'قوي — حافظ عليه بأسئلة خبير متفرقة'}</p>`).join('')}
+  <button class="btn" onclick="mistakesScreen()">مراجعة الأخطاء بالشرح</button>
+  <button class="btn ghost" onclick="certHistoryScreen('${cert}')">سجل ${cert} والتقدم</button>
+  <button class="btn ghost" onclick="home()">الرئيسية</button></div>`, true);
+  exam = null;
+}
+function certHistoryScreen(cert) {
+  const rows = S.history.filter(h => h.cert === cert);
+  const pts = rows.slice().reverse().map(h => h.pct);
+  const chart = pts.length ? '<div class="bar-label"><span>تقدم ' + cert + ' عبر الزمن (الأقدم ← الأحدث)</span><span>' + pts.join('% ← ') + '%</span></div>'
+    + pts.map(p => `<div class="bar ${p < 70 ? 'red' : 'green'}"><i style="width:${p}%"></i></div>`).join('') : '';
+  show(`<div class="card"><h2>📈 سجل ${esc(CERT_SPECS[cert].title)}</h2>${chart}
+  ${rows.length ? `<table><tr><th>التاريخ</th><th>النوع</th><th>النتيجة</th><th>صحيح</th><th>المجالات</th></tr>${rows.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.name)}</td><td><b>${h.pct}%</b></td><td>${h.correct}/${h.total}</td><td dir="auto">${esc(h.domains || '')}</td></tr>`).join('')}</table>` : '<p class="muted">لا نتائج بعد لهذه الشهادة — ابدأ محاكاة سريعة أو كاملة.</p>'}
+  <button class="btn ghost" onclick="home()">الرئيسية</button></div>`, true);
+}
+
 /* ---------- التدريب ---------- */
 let train = { source: 'الكل', domain: 'الكل', qs: [], idx: 0, revealed: false, ok: 0 };
 function trainingSetup() {
@@ -301,19 +426,19 @@ function curriculum() {
       ['Scheduling (83 سؤالًا)', '70%', 0, 70, 'بناء الجدول والمسار الحرج وFloat والتحديث وتحليل التأخير.'],
       ['Memo — مذكرة مكتوبة', '≈ ثلث النتيجة', 1, 33, 'تحليل موقف وتوصية مكتوبة باحتراف؛ سؤال Planning الواحد أثقل نسبيًا من سؤال Scheduling.']
     ]) +
-    block('📌 PMI PMP', 'مخطط محتوى الامتحان ECO — يوليو 2026.', [
+    block('📌 PMI PMP', '180 سؤالًا (170 محسوبة + 10 تجريبية) في 240 دقيقة وفاصلان اختياريان — ECO يوليو 2026.', [
       ['People — الأفراد', '33%', 0, 33, 'القيادة والفريق وأصحاب المصلحة والنزاعات.'],
       ['Process — العمليات', '41%', 0, 41, 'النطاق والجدول والتكلفة والجودة والمخاطر والمشتريات.'],
       ['Business Environment', '26%', 0, 26, 'الحوكمة والامتثال والقيمة والبيئة التنظيمية.']
     ]) +
-    block('🗓️ PMI-SP — Scheduling Professional', 'تخصص الجدولة الزمنية.', [
+    block('🗓️ PMI-SP — Scheduling Professional', '170 سؤالًا (150 محسوبة + 20 تجريبية) في 210 دقائق بلا فواصل مجدولة.', [
       ['Schedule Strategy', '14%', 0, 14, 'استراتيجية الجدولة ومواءمتها مع أهداف المشروع.'],
       ['Schedule Planning & Development', '31%', 0, 31, 'بناء نموذج الجدول والعلاقات والموارد وخط الأساس.'],
       ['Schedule Monitoring & Controlling', '35%', 0, 35, 'التحديث والتحليل والمسار الحرج والتنبؤ والمعالجة.'],
       ['Schedule Closeout', '6%', 0, 6, 'الإغلاق والدروس المستفادة والأرشفة.'],
       ['Stakeholder Communications', '14%', 0, 14, 'تقارير الجدول والتواصل مع أصحاب المصلحة.']
     ]) +
-    block('⚠️ PMI-RMP — Risk Management Professional', '115 سؤالًا في 150 دقيقة — مجالات ECO المنشورة.', [
+    block('⚠️ PMI-RMP — Risk Management Professional', '115 سؤالًا (100 محسوبة + 15 تجريبية) في 150 دقيقة وفاصل اختياري 10 دقائق.', [
       ['Risk Strategy & Planning', '22%', 0, 22, 'استراتيجية وخطة إدارة المخاطر.'],
       ['Risk Identification', '23%', 0, 23, 'تحديد المخاطر وسجل المخاطر.'],
       ['Risk Analysis', '23%', 0, 23, 'التحليل النوعي والكمي والمحاكاة.'],

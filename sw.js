@@ -1,5 +1,5 @@
 /* مدير المشروع — service worker: offline بعد أول تحميل عبر HTTPS */
-const CACHE = 'project-manager-game-v2.2';
+const CACHE = 'project-manager-game-v3.0';
 const ASSETS = [
   './', './index.html', './app.js', './styles.css', './data.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
