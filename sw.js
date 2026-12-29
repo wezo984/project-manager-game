@@ -1,7 +1,7 @@
 /* مدير المشروع — service worker: offline بعد أول تحميل عبر HTTPS */
-const CACHE = 'project-manager-game-v3.0';
+const CACHE = 'project-manager-game-v4.0-lang-ccp';
 const ASSETS = [
-  './', './index.html', './app.js', './styles.css', './data.js',
+  './', './index.html', './app.js', './styles.css', './data.js', './lang-data.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 self.addEventListener('install', (e) => {
