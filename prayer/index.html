@@ -15,27 +15,43 @@
 :root{--bg:#041f1b;--card:#0a3a32;--card2:#0d4a3f;--gold:#d8b45a;--cream:#fff8e7;--muted:#b9d2c9;--line:#ffffff22}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#176653,#041f1b 58%);color:var(--cream);min-height:100vh}
 header{padding:calc(18px + env(safe-area-inset-top)) 18px 8px;text-align:center}
-h1{font-size:28px;margin:0;color:var(--gold)} .sub{color:var(--muted);margin-top:5px}
-main{max-width:760px;margin:auto;padding:12px 14px calc(86px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:0;color:var(--gold)}.sub{color:var(--muted);margin-top:5px}
+main{max-width:760px;margin:auto;padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
 .card{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0006}
 .clock{font-size:52px;font-weight:800;text-align:center;letter-spacing:1px}.date{text-align:center;color:var(--muted)}
 .next{text-align:center;font-size:20px;margin-top:12px}.count{font-size:34px;color:var(--gold);font-weight:800;text-align:center}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 select,input,button{font:inherit;border-radius:14px;border:1px solid var(--line);padding:12px;background:#062a24;color:var(--cream);min-width:0}
 button{background:var(--gold);color:#17352d;font-weight:800;border:0;cursor:pointer}button.secondary{background:#ffffff18;color:var(--cream);border:1px solid var(--line)}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.time{background:#0003;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}.time b{display:block;color:var(--muted);font-size:14px}.time span{font-size:21px;font-weight:800}.time.active{outline:2px solid var(--gold);background:#d8b45a22}
-h2{color:var(--gold);margin:4px 0 14px}.small{color:var(--muted);font-size:14px;line-height:1.8}
+button:disabled{opacity:.45}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.time{background:#0003;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}.time b{display:block;color:var(--muted);font-size:14px}.time span{font-size:21px;font-weight:800}.time.active{outline:2px solid var(--gold);background:#d8b45a22}.time small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.5}
+h2{color:var(--gold);margin:4px 0 14px}h3{color:var(--gold);margin:16px 0 8px}.small{color:var(--muted);font-size:14px;line-height:1.9}
 .surahs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;max-height:420px;overflow:auto}
 .surah{text-align:right;background:#0003;color:var(--cream);border:1px solid var(--line);font-weight:600}
 .ayah{font-family:"Traditional Arabic","Amiri",serif;font-size:27px;line-height:2.1;text-align:justify;padding:12px 2px;border-bottom:1px solid var(--line)}
-.ayah i{color:var(--gold);font-style:normal;font-size:18px}.tafsir{font-size:17px;line-height:1.9;color:#e8f3ee;background:#0003;border-radius:14px;padding:12px;margin:8px 0}
+.ayah i{color:var(--gold);font-style:normal;font-size:18px}.tafsir{font-size:17px;line-height:1.9;color:#e8f3ee;background:#0003;border-radius:14px;padding:12px;margin:8px 0;white-space:pre-wrap}
 audio{width:100%;margin-top:12px}.adhkar{display:grid;gap:10px}.dhikr{background:#0003;border:1px solid var(--line);border-radius:16px;padding:14px;line-height:1.9}.dhikr button{float:left;padding:8px 14px}
 .compass{width:220px;height:220px;margin:16px auto;border:3px solid var(--gold);border-radius:50%;position:relative;background:radial-gradient(circle,#0d4a3f,#062a24)}
 .needle{position:absolute;left:50%;top:50%;width:6px;height:92px;background:linear-gradient(var(--gold) 50%,#fff 50%);transform-origin:50% 0;border-radius:6px}
 .kaaba{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:28px}.north{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#03201bcc;backdrop-filter:blur(14px);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px;z-index:5}
-nav button{background:transparent;color:var(--muted);padding:9px 2px;font-size:13px}nav button.on{color:var(--gold);background:#ffffff14}
+nav{position:fixed;bottom:0;left:0;right:0;background:#03201bcc;backdrop-filter:blur(14px);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px;z-index:5;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav button{background:transparent;color:var(--muted);padding:9px 10px;font-size:13px;white-space:nowrap;flex:0 0 auto}nav button.on{color:var(--gold);background:#ffffff14}
 section{display:none}section.on{display:block}.notice{border-right:4px solid var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--gold)}tr.today{background:#d8b45a26}
+.tableWrap{overflow-x:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{flex:0 0 auto}
+.list{display:grid;gap:10px}.item{background:#0003;border:1px solid var(--line);border-radius:16px;padding:14px;line-height:1.9}
+.item a{color:var(--gold)}
+.mushafImg{width:100%;border-radius:14px;background:#fff}
+.tasbihCount{font-size:64px;font-weight:800;text-align:center;color:var(--gold)}
+.bigBtn{width:100%;padding:22px;font-size:22px;border-radius:20px}
+#adhanOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#176653,#03201b 70%);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#adhanOverlay.on{display:flex}
+#adhanOverlay .big{font-size:44px;font-weight:800;color:var(--gold)}
+.switchRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.switchRow select{flex:0 0 46%}
+.hiddenWord{color:transparent;text-shadow:0 0 12px #fff8e7;user-select:none}
+.result{border-right:4px solid var(--gold)}
 @media(max-width:480px){.times{grid-template-columns:repeat(2,1fr)}.clock{font-size:44px}}
 </style>
 </head>
@@ -48,27 +64,128 @@ section{display:none}section.on{display:block}.notice{border-right:4px solid var
   <p class="small" id="method"></p>
   <div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div>
   <div class="next" id="nextName"></div><div class="count" id="countdown">--:--:--</div>
+  <p class="small" id="weather" style="text-align:center"></p>
  </div>
  <div class="card"><h2>مواقيت اليوم</h2><div class="times" id="times"></div>
- <p class="small">تُحسب المواقيت فلكياً على الجهاز بطريقة الحساب المبينة للمدينة. يُرجى اعتماد التقويم الرسمي المحلي عند الاختلاف.</p></div>
- <div class="card notice"><h2>حدود نسخة الويب على آيفون</h2><p class="small">هذه النسخة تعمل من الشاشة الرئيسية بعد إضافتها، لكنها لا توفر ودجت شاشة رئيسية حقيقياً، ولا شاشة أذان تظهر فوق شاشة القفل، والإشعارات محدودة بقيود آيفون والمتصفح. المواقيت والقرآن والأذكار والقبلة تعمل داخل التطبيق.</p></div>
+ <p class="small">تُحسب المواقيت فلكياً على الجهاز بطريقة الحساب المبينة للمدينة، وتشمل المدن السعودية والمصرية والخليجية كما في تطبيق أندرويد. يُرجى اعتماد التقويم الرسمي المحلي عند الاختلاف. السنة الراتبة ووقت الضحى مبينان تحت كل صلاة.</p></div>
+ <div class="card notice"><h2>حدود نسخة الويب على آيفون</h2><p class="small">هذه النسخة تعمل من الشاشة الرئيسية بعد إضافتها، وفيها أقسام تطبيق أندرويد الممكنة على الويب: الإذاعة والقرآن والمصحف والتفسير والحفظ والتسميع والمتشابهات والقراءات والموضوعات والأذكار والسبحة والإمساكية والقبلة والمساجد والتنبيهات داخل الصفحة. لكنها لا توفر ودجت شاشة رئيسية حقيقياً، ولا شاشة أذان تظهر فوق شاشة القفل، ولا أذاناً يعمل والصفحة مغلقة؛ التنبيهات تعمل أثناء فتح الصفحة، وإشعارات آيفون للويب محدودة بقيود النظام والمتصفح.</p></div>
+</section>
+
+<section id="alerts">
+ <div class="card"><h2>تنبيهات الصلاة داخل الصفحة</h2>
+  <p class="small">تعمل التنبيهات والأذان أثناء فتح هذه الصفحة. لا تستطيع نسخة الويب تشغيل الأذان والصفحة مغلقة ولا إظهار شاشة أذان فوق شاشة القفل؛ ذلك من إمكانيات تطبيق أندرويد الأصلي. يمكنك أيضاً طلب إذن إشعارات الويب إن دعمه آيفونك.</p>
+  <div class="switchRow"><span>تشغيل التنبيهات</span><select id="alertEnabled"><option value="0">إيقاف</option><option value="1">تشغيل</option></select></div>
+  <div id="alertModes"></div>
+  <div class="switchRow"><span>التنبيه قبل الصلاة</span><select id="alertPre"><option value="0">دون تنبيه مسبق</option><option value="5">قبلها بخمس دقائق</option><option value="10">قبلها بعشر دقائق</option><option value="15">قبلها بخمس عشرة دقيقة</option><option value="30">قبلها بثلاثين دقيقة</option></select></div>
+  <div class="switchRow"><span>تنبيه الإقامة بعد الأذان</span><select id="alertIqama"><option value="0">إيقاف</option><option value="10">بعد عشر دقائق</option><option value="15">بعد خمس عشرة دقيقة</option><option value="20">بعد عشرين دقيقة</option><option value="25">بعد خمس وعشرين دقيقة</option><option value="30">بعد ثلاثين دقيقة</option></select></div>
+  <div class="switchRow"><span>تنبيه آخر وقت صلاة الضحى</span><select id="alertDuha"><option value="0">إيقاف</option><option value="1">تشغيل (قبل الظهر بعشر دقائق)</option></select></div>
+  <h3>المؤذن</h3>
+  <div class="row"><select id="muezzin" aria-label="المؤذن"></select></div>
+  <div class="row" style="margin-top:10px"><button id="previewAdhan">معاينة الأذان</button><button id="previewHalf" class="secondary">معاينة نصف أذان</button><button id="stopAdhan" class="secondary">إيقاف</button></div>
+  <p class="small">نصف الأذان يبدأ بالتكبيرات الأربع ثم الشهادتين، ويتوقف بعد «أشهد أن محمداً رسول الله» الثانية قبل «حي على الصلاة»، كما في تطبيق أندرويد. تسجيلات المؤذنين من مصادر عامة مذكورة في قسم المصادر.</p>
+  <div class="row"><button id="notifBtn" class="secondary">طلب إذن إشعارات الويب</button></div>
+  <p class="small" id="alertStatus"></p>
+ </div>
 </section>
 
 <section id="quran">
  <div class="card"><h2>القرآن الكريم</h2>
-  <div class="row"><select id="reciter" aria-label="القارئ"></select><select id="surahSelect" aria-label="السورة"></select></div>
+  <div class="row"><select id="reciter" aria-label="القارئ"></select><select id="trackSelect" aria-label="السورة أو التلاوة"></select></div>
   <audio id="audio" controls preload="none"></audio>
-  <div class="row" style="margin-top:10px"><button id="play">تشغيل التلاوة</button><button id="tafsirBtn" class="secondary">إظهار التفسير الميسر</button></div>
-  <p class="small">النص والتفسير من AlQuran Cloud، والتلاوات من MP3Quran. يحتاج جلب النص والتلاوة إلى اتصال بالإنترنت.</p>
+  <div class="row" style="margin-top:10px"><button id="play">تشغيل التلاوة</button><button id="nextTrack" class="secondary">التالي</button><button id="tafsirBtn" class="secondary">إظهار التفسير الميسر</button></div>
+  <p class="small" id="reciterNote"></p>
+  <p class="small">اثنا عشر قارئاً من مصر والخليج كما في تطبيق أندرويد، منهم محمد رفعت بالسور المتاحة من تسجيلاته ومحمد عمران بتلاواته المجودة. النص والتفسير من AlQuran Cloud، والتلاوات من MP3Quran وArchive.org. عند انتهاء التلاوة تنتقل تلقائياً إلى التالية للقارئ نفسه.</p>
  </div>
  <div class="card"><h2>السور</h2><div class="surahs" id="surahs"></div></div>
  <div class="card"><h2 id="readTitle">القراءة</h2><div id="read" class="small">اختر سورة لعرض آياتها.</div></div>
 </section>
 
+<section id="mushaf">
+ <div class="card"><h2>المصحف</h2>
+  <p class="small" id="mushafLabel"></p>
+  <div class="row"><select id="mushafSurah" aria-label="السورة"></select><select id="mushafJuz" aria-label="الجزء"></select></div>
+  <div class="row" style="margin-top:10px"><input id="mushafPageInput" type="number" min="1" max="604" placeholder="رقم الصفحة 1 - 604"><button id="mushafGo" class="secondary">اذهب إلى الصفحة</button></div>
+  <div class="row" style="margin-top:10px"><input id="mushafAyahInput" type="number" min="1" placeholder="رقم الآية في السورة المختارة"><button id="mushafAyahGo" class="secondary">اذهب إلى الآية</button></div>
+  <div class="row" style="margin-top:10px"><button id="mushafPrev" class="secondary">الصفحة السابقة</button><button id="mushafNext">الصفحة التالية</button></div>
+  <div class="row" style="margin-top:10px"><button id="mushafBookmarkBtn" class="secondary">وضع علامة مرجعية</button><button id="mushafBookmarkGo" class="secondary">الذهاب إلى العلامة</button><button id="mushafZoom" class="secondary">تكبير / تصغير</button></div>
+  <p class="small" id="mushafBookmark"></p>
+  <img id="mushafImg" class="mushafImg" alt="صفحة المصحف">
+  <p class="small" id="mushafStatus"></p>
+  <div class="row"><button id="mushafTafsir" class="secondary">تفسير أول آية في الصفحة</button><button id="mushafListen" class="secondary">الاستماع إلى السورة</button></div>
+  <p class="small">صفحات مصحف المدينة المنورة، مجمع الملك فهد لطباعة المصحف الشريف، 604 صفحات برواية حفص، تصل من مرآة عامة لصفحات المجمع. يُحفظ آخر موضع قراءة والعلامة المرجعية على جهازك. لا يدعي التطبيق ختماً أو اعتماداً أزهرياً.</p>
+ </div>
+ <div class="card"><h2>طبعات المصحف</h2><div class="list" id="editions"></div></div>
+</section>
+
+<section id="tafsir">
+ <div class="card"><h2>التفسير</h2>
+  <div class="row"><select id="tafsirSurah" aria-label="السورة"></select><select id="tafsirAyah" aria-label="الآية"></select><select id="tafsirBook" aria-label="كتاب التفسير"></select></div>
+  <div class="row" style="margin-top:10px"><button id="tafsirPrev" class="secondary">الآية السابقة</button><button id="tafsirNext">الآية التالية</button></div>
+  <div class="ayah" id="tafsirAyahText"></div>
+  <p class="small" id="tafsirStatus"></p>
+  <div class="tafsir" id="tafsirText">جارٍ جلب التفسير…</div>
+  <h3>دروس تفسير بالفيديو</h3>
+  <div class="chips" id="tafsirVideos"></div>
+  <p class="small">خمسة كتب تفسير من واجهة Quran.com: الميسر وابن كثير والسعدي والطبري والقرطبي. أزرار الدروس تفتح بحث يوتيوب باسم الشيخ والسورة والآية.</p>
+ </div>
+</section>
+
+<section id="radio">
+ <div class="card"><h2>إذاعة القرآن الكريم</h2>
+  <div class="row"><select id="radioCountry" aria-label="بلد الإذاعة"></select></div>
+  <p class="small" id="radioName"></p>
+  <audio id="radioAudio" controls preload="none"></audio>
+  <div class="row" style="margin-top:10px"><button id="radioPlay">تشغيل الإذاعة</button><button id="radioStop" class="secondary">إيقاف</button><button id="radioNext" class="secondary">المصدر التالي</button></div>
+  <p class="small" id="radioStatus"></p>
+  <p class="small">إذاعة كل بلد كما في تطبيق أندرويد: السعودية ومصر والإمارات وقطر والكويت والبحرين وعُمان، ولكل محطة بدائل بأسمائها الحقيقية. إن تعذر بث المحطة الأولى في متصفح آيفون انتقل التطبيق تلقائياً إلى المصدر التالي، وبين الاسم الحقيقي لما يعمل الآن.</p>
+ </div>
+</section>
+
+<section id="study">
+ <div class="card"><h2>الحفظ والتسميع</h2>
+  <p class="small">تسميع يدوي تفاعلي: إخفاء الآيات وكشفها كلمة كلمة أو آية آية، واختبار إكمال آية من أربعة خيارات، وتتبع التقدم على جهازك. لا يوجد تعرف صوتي على التلاوة في هذه النسخة ولا في تطبيق أندرويد.</p>
+  <div class="row"><select id="memSurah" aria-label="سورة الحفظ"></select><input id="memFrom" type="number" min="1" value="1" aria-label="من آية"><input id="memTo" type="number" min="1" value="7" aria-label="إلى آية"></div>
+  <div class="row" style="margin-top:10px"><button id="memLoad">بدء الحفظ</button><button id="memRevealWord" class="secondary">كشف كلمة</button><button id="memRevealAyah" class="secondary">كشف آية</button><button id="memHide" class="secondary">إخفاء الكل</button></div>
+  <p class="small" id="memProgress"></p>
+  <div id="memText"></div>
+  <h3>اختبار إكمال آية</h3>
+  <div class="row"><button id="quizStart">سؤال جديد</button></div>
+  <div id="quizBox" class="small"></div>
+ </div>
+ <div class="card"><h2>المتشابهات وبحث كلمة</h2>
+  <p class="small">يُجلب نص المصحف كاملاً مرة واحدة من Quran.com ثم يُحفظ على جهازك للبحث دون إنترنت. المتشابهات توليد آلي بحساب التشابه النصي للمراجعة، وليست مرجعاً معتمداً في علم المتشابهات.</p>
+  <div class="row"><select id="simSurah" aria-label="سورة المتشابهات"></select><input id="simAyah" type="number" min="1" value="62" aria-label="رقم الآية"><button id="simGo">ابحث عن المتشابهات</button></div>
+  <div id="simResults" class="list" style="margin-top:12px"></div>
+  <h3>بحث بكلمة في المصحف كله</h3>
+  <div class="row"><input id="wordSearch" placeholder="اكتب كلمة، مثال: الصبر"><button id="wordGo">بحث</button></div>
+  <div id="wordResults" class="list" style="margin-top:12px"></div>
+ </div>
+ <div class="card"><h2>موضوعات الآيات</h2><div class="list" id="topics"></div>
+  <p class="small">تصنيف موضوعي معدّ لهذا التطبيق لاختيار آيات مشهورة في كل موضوع، وليس فهرساً موضوعياً منشوراً ولا حصراً لآيات الموضوع. اضغط أي مرجع لفتح تفسير الآية.</p></div>
+ <div class="card"><h2>القراءات العشر</h2><div class="list" id="qiraat"></div>
+  <p class="small" id="qiraatNote"></p></div>
+</section>
+
 <section id="adhkar">
  <div class="card"><h2>الأذكار</h2><div class="row">
-  <button data-adhkar="morning">أذكار الصباح</button><button data-adhkar="evening" class="secondary">أذكار المساء</button><button data-adhkar="sleep" class="secondary">أذكار النوم</button></div>
+  <button data-adhkar="morning">أذكار الصباح</button><button data-adhkar="evening" class="secondary">أذكار المساء</button><button data-adhkar="sleep" class="secondary">أذكار النوم</button><button data-adhkar="prayer" class="secondary">أذكار بعد الصلاة</button></div>
   <div class="adhkar" id="adhkarList" style="margin-top:14px"></div></div>
+ <div class="card"><h2>السبحة الإلكترونية</h2>
+  <div class="row"><select id="tasbihDhikr"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>سبحان الله وبحمده</option><option>أستغفر الله</option><option>اللهم صل على محمد</option></select>
+  <select id="tasbihTarget"><option value="33">الهدف 33</option><option value="100">الهدف 100</option><option value="500">الهدف 500</option><option value="1000">الهدف 1000</option></select></div>
+  <div class="tasbihCount" id="tasbihCount">0</div>
+  <button class="bigBtn" id="tasbihBtn">سبّح</button>
+  <div class="row" style="margin-top:10px"><button id="tasbihReset" class="secondary">تصفير العداد</button></div>
+  <p class="small" id="tasbihTotal"></p>
+ </div>
+</section>
+
+<section id="ramadan">
+ <div class="card"><h2>إمساكية رمضان</h2>
+  <p class="small" id="ramadanNote"></p>
+  <div class="tableWrap"><table id="imsakiya"></table></div>
+  <p class="small">الإمساك قبل الفجر بعشر دقائق، والمواقيت محسوبة على الجهاز لمدينتك المختارة بطريقة حسابها. قد يختلف بدء رمضان بيوم بحسب رؤية الهلال الرسمية في بلدك، فاعتمد الإعلان الرسمي.</p>
+ </div>
 </section>
 
 <section id="qibla">
@@ -79,19 +196,50 @@ section{display:none}section.on{display:block}.notice{border-right:4px solid var
   <p class="small">أدر الهاتف حتى يستقيم السهم الذهبي نحو الكعبة. قد تحتاج البوصلة إلى معايرة بتحريك الهاتف على شكل رقم ثمانية.</p>
  </div>
 </section>
+
+<section id="mosques">
+ <div class="card"><h2>أقرب المساجد</h2>
+  <div class="row"><button id="mosqueGps">ابحث حول موقعي</button><button id="mosqueCity" class="secondary">ابحث حول مدينتي المختارة</button></div>
+  <p class="small" id="mosqueStatus">بيانات المساجد من OpenStreetMap، مرتبة بالمسافة، مع رابط اتجاهات لكل مسجد. موقعك لا يُحفظ.</p>
+  <div class="list" id="mosqueList"></div>
+ </div>
+</section>
+
+<section id="more">
+ <div class="card"><h2>المصادر والتراخيص</h2><div class="list" id="sources"></div></div>
+ <div class="card notice"><h2>ما يبقى مستحيلاً في الويب</h2>
+ <p class="small">ودجت الشاشة الرئيسية الحقيقي، وشاشة الأذان فوق شاشة القفل مع إضاءة الشاشة، والأذان والتنبيهات والصفحة مغلقة، وتشغيل الإذاعة والتلاوة في الخلفية بضمان كامل، وتنزيل السور وصفحات المصحف للعمل دون إنترنت كما في أندرويد. هذه تحتاج تطبيق آيفون أصلياً عبر TestFlight أو App Store. ما عدا ذلك فأقسام تطبيق أندرويد موجودة هنا بما يسمح به الويب.</p></div>
+</section>
 </main>
+
+<div id="adhanOverlay">
+ <div class="big" id="adhanOverlayTitle">حان وقت الصلاة</div>
+ <div class="small" id="adhanOverlaySub"></div>
+ <button class="bigBtn" id="adhanOverlayStop" style="max-width:420px">إيقاف الأذان</button>
+</div>
+
 <nav>
- <button data-tab="home" class="on">الصلاة</button><button data-tab="quran">القرآن</button><button data-tab="adhkar">الأذكار</button><button data-tab="qibla">القبلة</button>
+ <button data-tab="home" class="on">الصلاة</button><button data-tab="alerts">التنبيهات</button><button data-tab="quran">القرآن</button><button data-tab="mushaf">المصحف</button><button data-tab="tafsir">التفسير</button><button data-tab="radio">الإذاعة</button><button data-tab="study">الحفظ والدراسة</button><button data-tab="adhkar">الأذكار والسبحة</button><button data-tab="ramadan">رمضان</button><button data-tab="qibla">القبلة</button><button data-tab="mosques">المساجد</button><button data-tab="more">المصادر</button>
 </nav>
+<audio id="adhanAudio" preload="none"></audio>
 <script>
 const $=id=>document.getElementById(id);
-const SA=(id,name,lat,lng)=>({id,name,country:"السعودية",lat,lng,tz:"Asia/Riyadh",method:"أم القرى",fajr:18.5,isha:-90});
-const EG=(id,name,lat,lng)=>({id,name,country:"مصر",lat,lng,tz:"Africa/Cairo",method:"الهيئة المصرية العامة للمساحة",fajr:19.5,isha:17.5});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SA=(id,name,lat,lng)=>({id,name,country:"السعودية",code:"SA",lat,lng,tz:"Asia/Riyadh",method:"أم القرى",fajr:18.5,ishaMin:90,ishaRamadan:120});
+const EG=(id,name,lat,lng)=>({id,name,country:"مصر",code:"EG",lat,lng,tz:"Africa/Cairo",method:"الهيئة المصرية العامة للمساحة",fajr:19.5,isha:17.5});
+const AE=(id,name,lat,lng)=>({id,name,country:"الإمارات",code:"AE",lat,lng,tz:"Asia/Dubai",method:"دبي",fajr:18.2,isha:18.2});
 const CITIES=[SA("riyadh","الرياض",24.7136,46.6753),SA("makkah","مكة المكرمة",21.4225,39.8262),SA("madinah","المدينة المنورة",24.4672,39.6111),SA("jeddah","جدة",21.4858,39.1925),SA("dammam","الدمام",26.4207,50.0888),SA("khobar","الخبر",26.2172,50.1971),SA("abha","أبها",18.2164,42.5053),SA("tabuk","تبوك",28.3838,36.5662),
-EG("cairo","القاهرة",30.0444,31.2357),EG("giza","الجيزة",30.0131,31.2089),EG("alexandria","الإسكندرية",31.2001,29.9187),EG("mansoura","المنصورة",31.0409,31.3785),EG("tanta","طنطا",30.7865,31.0004),EG("asyut","أسيوط",27.1783,31.1859),EG("luxor","الأقصر",25.6872,32.6396),EG("aswan","أسوان",24.0889,32.8998)];
+EG("cairo","القاهرة",30.0444,31.2357),EG("giza","الجيزة",30.0131,31.2089),EG("alexandria","الإسكندرية",31.2001,29.9187),EG("mansoura","المنصورة",31.0409,31.3785),EG("tanta","طنطا",30.7865,31.0004),EG("asyut","أسيوط",27.1783,31.1859),EG("luxor","الأقصر",25.6872,32.6396),EG("aswan","أسوان",24.0889,32.8998),
+AE("dubai","دبي",25.2048,55.2708),AE("abudhabi","أبوظبي",24.4539,54.3773),
+{id:"doha",name:"الدوحة",country:"قطر",code:"QA",lat:25.2854,lng:51.5310,tz:"Asia/Qatar",method:"قطر",fajr:18,ishaMin:90,ishaRamadan:90},
+{id:"kuwait",name:"مدينة الكويت",country:"الكويت",code:"KW",lat:29.3759,lng:47.9774,tz:"Asia/Kuwait",method:"الكويت",fajr:18,isha:17.5},
+{id:"manama",name:"المنامة",country:"البحرين",code:"BH",lat:26.2285,lng:50.5860,tz:"Asia/Bahrain",method:"الخليج",fajr:19.5,ishaMin:90,ishaRamadan:90},
+{id:"muscat",name:"مسقط",country:"عُمان",code:"OM",lat:23.5880,lng:58.3829,tz:"Asia/Muscat",method:"عُمان",fajr:18,isha:18}];
 let city=CITIES.find(c=>c.id===localStorage.getItem("city"))||CITIES[0];
 try{const g=JSON.parse(localStorage.getItem("gpsCity"));if(g&&localStorage.getItem("city")==="gps")city=g}catch(e){}
 const NAMES=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
+const PRAYER_IDX=[0,2,3,4,5];
+const RAWATIB=["السنة الراتبة: ركعتان قبلها.","","السنة الراتبة: أربع ركعات قبلها وركعتان بعدها.","لا سنة راتبة مؤكدة للعصر، ويستحب عند بعض أهل العلم أربع ركعات قبلها.","السنة الراتبة: ركعتان بعدها.","السنة الراتبة: ركعتان بعدها."];
 const dtr=d=>d*Math.PI/180,rtd=r=>r*180/Math.PI;
 const fix=(a,n)=>{a%=n;return a<0?a+n:a};
 function julian(y,m,d){if(m<=2){y--;m+=12}const a=Math.floor(y/100),b=2-a+Math.floor(a/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6*(m+1))+d+b-1524.5}
@@ -102,52 +250,326 @@ function noon(jd,t){return fix(12-sun(jd+t).eqt,24)}
 function angleTime(jd,angle,t,lat,ccw){const decl=sun(jd+t).decl;let c=(-Math.sin(dtr(angle))-Math.sin(dtr(decl))*Math.sin(dtr(lat)))/(Math.cos(dtr(decl))*Math.cos(dtr(lat)));c=Math.max(-1,Math.min(1,c));const h=rtd(Math.acos(c))/15;return noon(jd,t)+(ccw?-h:h)}
 function tzOffset(tz,date){const s=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"longOffset"}).formatToParts(date).find(p=>p.type==="timeZoneName").value;const m=s.match(/GMT([+-])(\d+):(\d+)/);return m?(m[1]==="-"?-1:1)*(+m[2]+ +m[3]/60):0}
 function cityParts(date=new Date()){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:city.tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date).forEach(x=>p[x.type]=+x.value);return p}
-function compute(y,m,d){const jd=julian(y,m,d)-city.lng/(360);const off=tzOffset(city.tz,new Date(Date.UTC(y,m-1,d,12)));
+function hijriParts(y,m,d){const p={};try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"UTC",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(Date.UTC(y,m-1,d,12))).forEach(x=>{if(x.type!=="literal")p[x.type]=parseInt(x.value)});}catch(e){}return p}
+function isRamadanDate(y,m,d){return hijriParts(y,m,d).month===9}
+function compute(y,m,d){const jd=julian(y,m,d)-city.lng/360;const off=tzOffset(city.tz,new Date(Date.UTC(y,m-1,d,12)));
 const fajr=angleTime(jd,city.fajr,5/24,city.lat,true),sunrise=angleTime(jd,.833,6/24,city.lat,true),dhuhr=noon(jd,.5);
 const decl=sun(jd+13/24).decl,asrAngle=-rtd(Math.atan(1/(1+Math.tan(dtr(Math.abs(city.lat-decl))))));
 const asr=angleTime(jd,asrAngle,13/24,city.lat,false),maghrib=angleTime(jd,.833,18/24,city.lat,false);
-const isha=city.isha<0?maghrib+(-city.isha)/60:angleTime(jd,city.isha,18/24,city.lat,false);
+const isha=city.ishaMin?maghrib+((isRamadanDate(y,m,d)?city.ishaRamadan:city.ishaMin)/60):angleTime(jd,city.isha,18/24,city.lat,false);
 return[fajr,sunrise,dhuhr,asr,maghrib,isha].map(h=>Math.round(fix(h+off-city.lng/15,24)*60)%1440)}
-const fmt=min=>{let h=Math.floor(min/60),m=min%60,s=h<12?"ص":"م";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${s}`};
+const fmt=min=>{min=((min%1440)+1440)%1440;let h=Math.floor(min/60),m=min%60,s=h<12?"ص":"م";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${s}`};
+let lastTimes=null,lastParts=null;
 function renderTimes(){const p=cityParts(),today=compute(p.year,p.month,p.day),nowSec=p.hour*3600+p.minute*60+p.second;
+lastTimes=today;lastParts=p;
 let next=today.findIndex(t=>t*60>nowSec),tomorrow=false;if(next<0){next=0;tomorrow=true}
 const dt=new Date(Date.UTC(p.year,p.month-1,p.day+(tomorrow?1:0)));const nt=tomorrow?compute(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())[0]:today[next];
 let remain=(tomorrow?86400-nowSec+nt*60:nt*60-nowSec);
-$("times").innerHTML=today.map((t,i)=>`<div class="time ${i===next&&!tomorrow?"active":""}"><b>${NAMES[i]}</b><span>${fmt(t)}</span></div>`).join("");
+$("times").innerHTML=today.map((t,i)=>`<div class="time ${i===next&&!tomorrow?"active":""}"><b>${NAMES[i]}</b><span>${fmt(t)}</span>${RAWATIB[i]?`<small>${RAWATIB[i]}</small>`:""}${i===1?"<small>صلاة الضحى بعد الشروق، أقلها ركعتان، وآخر وقتها قبل الظهر.</small>":""}</div>`).join("");
 $("nextName").textContent=`الصلاة القادمة: ${NAMES[next]}${tomorrow?" غداً":""} — ${fmt(nt)}`;
 $("countdown").textContent=[remain/3600,remain/60%60,remain%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");
 $("clock").textContent=[p.hour,p.minute,p.second].map(x=>String(x).padStart(2,"0")).join(":");
-$("date").textContent=new Intl.DateTimeFormat("ar",{timeZone:city.tz,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+" • "+new Intl.DateTimeFormat("ar-u-ca-islamic",{timeZone:city.tz,day:"numeric",month:"long",year:"numeric"}).format(new Date());
-$("method").textContent=`${city.name} — ${city.country} • طريقة الحساب: ${city.method}`;renderQibla()}
-function fillCities(){$("city").innerHTML=CITIES.map(c=>`<option value="${c.id}">${c.name} — ${c.country}</option>`).join("")+(city.id==="gps"?`<option value="gps">${city.name}</option>`:"");$("city").value=city.id}
-$("city").onchange=e=>{city=CITIES.find(c=>c.id===e.target.value)||city;localStorage.setItem("city",city.id);renderTimes()};
+$("date").textContent=new Intl.DateTimeFormat("ar",{timeZone:city.tz,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+" • "+new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura",{timeZone:city.tz,day:"numeric",month:"long",year:"numeric"}).format(new Date());
+$("method").textContent=`${city.name} — ${city.country} • طريقة الحساب: ${city.method}`;renderQibla();checkAlerts(p,today)}
+function fillCities(){$("city").innerHTML=CITIES.map(c=>`<option value="${c.id}">${c.name} — ${c.country}</option>`).join("")+(city.id==="gps"?`<option value="gps">${esc(city.name)}</option>`:"");$("city").value=city.id}
+async function loadWeather(){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lng}&current=temperature_2m,weather_code,wind_speed_10m&timezone=${encodeURIComponent(city.tz)}`);const j=await r.json();
+if(j.current)$("weather").textContent=`الطقس في ${city.name}: ${Math.round(j.current.temperature_2m)}° مئوية، وسرعة الرياح ${Math.round(j.current.wind_speed_10m)} كم/ساعة (Open-Meteo).`;
+else $("weather").textContent="";}catch(e){$("weather").textContent=""}}
+function onCityChanged(){renderTimes();loadWeather();renderImsakiya();syncRadioCountry()}
+$("city").onchange=e=>{city=CITIES.find(c=>c.id===e.target.value)||city;localStorage.setItem("city",city.id);onCityChanged()};
 $("gps").onclick=()=>{if(!navigator.geolocation)return alert("الموقع غير متاح في هذا المتصفح.");navigator.geolocation.getCurrentPosition(pos=>{const{latitude:lat,longitude:lng}=pos.coords;
 const near=CITIES.reduce((a,c)=>((c.lat-lat)**2+(c.lng-lng)**2<(a.lat-lat)**2+(a.lng-lng)**2?c:a));city={...near,id:"gps",name:`موقعي الحالي (قرب ${near.name})`,lat,lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone};
-localStorage.setItem("city","gps");localStorage.setItem("gpsCity",JSON.stringify(city));fillCities();renderTimes()},()=>alert("تعذر الحصول على الموقع. اسمح للمتصفح باستخدام الموقع ثم حاول مرة أخرى."),{enableHighAccuracy:true,timeout:10000})};
+localStorage.setItem("city","gps");localStorage.setItem("gpsCity",JSON.stringify(city));fillCities();onCityChanged()},()=>alert("تعذر الحصول على الموقع. اسمح للمتصفح باستخدام الموقع ثم حاول مرة أخرى."),{enableHighAccuracy:true,timeout:10000})};
+
+const MUEZZINS=[
+["محمد رفعت — القاهرة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",101500],
+["نصر الدين طوبار — مصر","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",132300],
+["محمد عمران — أذان الفجر، مصر","https://archive.org/download/moharram1965_gmail_1950/%D8%A5%D8%B0%D8%A7%D9%86%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A8%D9%84%D8%A7%20%D8%AA%D8%B4%D9%88%D9%8A%D8%B4.mp3",75900],
+["سيد النقشبندي — مصر","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3",60800],
+["محمود خليل الحصري — القاهرة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mahmoud_Khalil_Al_Hussary_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",88400],
+["محمد صديق المنشاوي — مصر","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3",129700],
+["عبد الباسط عبد الصمد — القاهرة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_5_-_Cairo_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",88200],
+["مصطفى إسماعيل — مصر","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3",83000],
+["أبو العينين شعيشع — القاهرة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",105500],
+["محمود علي البنا — القاهرة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",81000],
+["علي أحمد ملا — الحرم المكي","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",129300],
+["عصام بخاري — الحرم النبوي","https://archive.org/download/0254ss121440/0254%20%20ss%20__%D8%A3%D8%B0%D8%A7%D9%86%20%D8%B5%D9%84%D8%A7%D8%A9%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9%2012%20%D8%AC%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%201440%20%D9%87%D9%80%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A%20%20%20%D8%A7%D9%84%D9%85%D8%A4%D8%B0%D9%86%20%D8%B9%D8%B5%D8%A7%D9%85%20%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A.mp4",49100],
+["عاصم بخراري — الحرم المكي","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Assem_Bukhrare_-_Al_Haram_Al_Maki_%28%D8%B9%D8%A7%D8%B5%D9%85_%D8%A8%D8%AE%D8%B1%D8%A7%D8%B1%D9%8A_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",128800],
+["أذان الحرم المدني — المدينة المنورة","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3",102600],
+["مشاري راشد العفاسي — الكويت","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mishary_Rashid_Alafasy_1_-_Kuwait_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A_-_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3",123200],
+["ناصر القطامي — الرياض","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasser_Al_Qatami_2_-_Riyadh_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A_-_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%29.mp3",69000],
+["ياسر الدوسري — السعودية","https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3",95200]];
+$("muezzin").innerHTML=MUEZZINS.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
+let alertCfg={enabled:0,modes:[1,1,1,1,1],pre:0,iqama:0,duha:0,muezzin:0};
+try{Object.assign(alertCfg,JSON.parse(localStorage.getItem("alertCfg")||"{}"))}catch(e){}
+$("alertModes").innerHTML=PRAYER_IDX.map((ti,k)=>`<div class="switchRow"><span>${NAMES[ti]}</span><select data-mode="${k}"><option value="1">أذان كامل</option><option value="2">نصف أذان حتى الشهادتين</option><option value="3">تنبيه صامت</option><option value="0">إيقاف</option></select></div>`).join("");
+function saveAlerts(){alertCfg.enabled=+$("alertEnabled").value;alertCfg.pre=+$("alertPre").value;alertCfg.iqama=+$("alertIqama").value;alertCfg.duha=+$("alertDuha").value;alertCfg.muezzin=+$("muezzin").value;
+document.querySelectorAll("[data-mode]").forEach(s=>alertCfg.modes[+s.dataset.mode]=+s.value);
+localStorage.setItem("alertCfg",JSON.stringify(alertCfg));
+$("alertStatus").textContent=alertCfg.enabled?`التنبيهات مفعلة على مواقيت ${city.name} أثناء فتح الصفحة، بالمؤذن ${MUEZZINS[alertCfg.muezzin][0]}.`:"التنبيهات متوقفة."}
+function initAlerts(){$("alertEnabled").value=alertCfg.enabled;$("alertPre").value=alertCfg.pre;$("alertIqama").value=alertCfg.iqama;$("alertDuha").value=alertCfg.duha;$("muezzin").value=alertCfg.muezzin;
+document.querySelectorAll("[data-mode]").forEach(s=>s.value=alertCfg.modes[+s.dataset.mode]);
+["alertEnabled","alertPre","alertIqama","alertDuha","muezzin"].forEach(id=>$(id).onchange=saveAlerts);
+document.querySelectorAll("[data-mode]").forEach(s=>s.onchange=saveAlerts);saveAlerts()}
+let adhanTimer=null;
+function stopAdhan(){$("adhanAudio").pause();$("adhanAudio").removeAttribute("src");$("adhanAudio").load();clearTimeout(adhanTimer);$("adhanOverlay").classList.remove("on")}
+function playAdhan(half,title){const m=MUEZZINS[alertCfg.muezzin];stopAdhan();
+$("adhanOverlayTitle").textContent=title||(half?"نصف أذان":"الأذان");$("adhanOverlaySub").textContent=m[0]+" • "+city.name;$("adhanOverlay").classList.add("on");
+const a=$("adhanAudio");a.src=m[1];a.play().catch(()=>{$("adhanOverlaySub").textContent="تعذر تشغيل صوت الأذان. تحقق من الاتصال، واضغط إيقاف للإغلاق."});
+if(half)adhanTimer=setTimeout(stopAdhan,m[2]);
+a.onended=stopAdhan}
+$("previewAdhan").onclick=()=>{saveAlerts();playAdhan(false,"معاينة الأذان")};
+$("previewHalf").onclick=()=>{saveAlerts();playAdhan(true,"معاينة نصف أذان")};
+$("stopAdhan").onclick=stopAdhan;$("adhanOverlayStop").onclick=stopAdhan;
+$("notifBtn").onclick=async()=>{if(!("Notification" in window))return alert("إشعارات الويب غير مدعومة في هذا المتصفح.");
+const p=await Notification.requestPermission();alert(p==="granted"?"مُنح إذن الإشعارات. ستصلك التنبيهات أثناء فتح الصفحة بحسب قيود آيفون.":"لم يُمنح إذن الإشعارات. تبقى التنبيهات داخل الصفحة أثناء فتحها.")};
+function notify(title,body){if("Notification" in window&&Notification.permission==="granted"){try{new Notification(title,{body})}catch(e){}}}
+const fired=new Set();
+function fireOnce(key,fn){if(fired.has(key))return;fired.add(key);fn()}
+function checkAlerts(p,today){if(!alertCfg.enabled)return;const nowMin=p.hour*60+p.minute;const dayKey=`${p.year}-${p.month}-${p.day}-${city.id}`;
+PRAYER_IDX.forEach((ti,k)=>{const t=today[ti],mode=alertCfg.modes[k];
+if(alertCfg.pre&&nowMin===((t-alertCfg.pre+1440)%1440))fireOnce(dayKey+"pre"+k,()=>{notify("اقتربت الصلاة",`صلاة ${NAMES[ti]} بعد ${alertCfg.pre} دقيقة في ${city.name}.`);alert(`اقتربت صلاة ${NAMES[ti]} بعد ${alertCfg.pre} دقيقة.`)});
+if(mode&&nowMin===t)fireOnce(dayKey+"adhan"+k,()=>{notify("حان وقت الصلاة",`حان وقت صلاة ${NAMES[ti]} في ${city.name}.`);
+if(mode===3)alert(`حان وقت صلاة ${NAMES[ti]} في ${city.name}. ${RAWATIB[ti]}`);else playAdhan(mode===2,`حان وقت صلاة ${NAMES[ti]}`)});
+if(alertCfg.iqama&&mode&&nowMin===((t+alertCfg.iqama)%1440))fireOnce(dayKey+"iqama"+k,()=>{notify("تنبيه الإقامة",`مرت ${alertCfg.iqama} دقيقة على أذان ${NAMES[ti]}.`);alert(`تنبيه إقامة صلاة ${NAMES[ti]}.`)})});
+if(alertCfg.duha&&nowMin===((today[2]-10+1440)%1440))fireOnce(dayKey+"duha",()=>{notify("صلاة الضحى","آخر وقت صلاة الضحى قبل الظهر بعشر دقائق.");alert("تنبيه آخر وقت صلاة الضحى: قبل الظهر بعشر دقائق.")})}
 
 const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-const RECITERS=[["محمود خليل الحصري","mahmoud-husary/r1"],["محمد صديق المنشاوي","muhammad-minshawi/r1"],["عبد الباسط عبد الصمد","abdulbasit-abdulsamad/r3"],["مصطفى إسماعيل","mustafa-ismail/r1"],["محمد محمود الطبلاوي","muhammad-tablawi/r1"],["مشاري راشد العفاسي","mishary-alafasy/r1"],["ماهر المعيقلي","maher-muaiqly/r1"],["عبد الرحمن السديس","abdulrahman-sudais/r1"],["سعد الغامدي","saad-ghamdi/r1"],["أبو بكر الشاطري","abubakr-shatri/r1"]];
-$("reciter").innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
-$("surahSelect").innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">سورة ${s}</option>`).join("");
+const AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const OMRAN={"titles": ["الفاتحة والبقرة 1-29", "البقرة 189-203 — التلاوة المشهورة", "البقرة 284-286 وآل عمران 1-14", "آل عمران 26-37", "آل عمران 185-200", "النساء 36-43", "المائدة 94-109", "الأنعام 68-70", "الأعراف 201-206", "يونس 62-93", "يوسف 1-18 — التلاوة المشهورة", "الرعد 15-29", "إبراهيم 23-39 — التلاوة المشهورة", "الحجر 85-99 والنحل 1-9", "النحل 1-14", "الإسراء 1-25", "الكهف 107-110 ومريم 1-40", "طه 1-55", "الأنبياء 83-112 — التلاوة المشهورة", "النور 35-38", "الفرقان 45-77", "النمل 59-93", "القصص 1-28", "العنكبوت 1-17 — التلاوة المشهورة", "لقمان 20-34", "الأحزاب 28-48", "يس كاملة 1-83", "فاطر 1-15", "الزمر 61-75 وغافر 1-9 وآخر القيامة", "غافر 1-17 — التلاوة المشهورة", "فصلت 30-39", "الحجرات 1-8", "النجم كاملة", "القمر 49-55 والرحمن 1-29 والضحى والشرح", "الرحمن كاملة والواقعة 1-26", "الواقعة 74-96", "التحريم كاملة — مسجد السيدة زينب", "القيامة كاملة 1-40", "الإنسان 5-22", "النبأ 31-38", "العلق كاملة", "الضحى كاملة", "قصار السور — جلسة خاصة"], "urls": ["https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%201-29.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%20189-203%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%20284-286%20%D9%88%D8%A2%D9%84%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%201-14.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A2%D9%84%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%2026-37.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A2%D9%84%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20185-200.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%2036-43%20%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9%2015%D8%AF.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D8%AF%D8%A9%2094-109%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%A7%D9%84%D8%A3%D9%86%D8%B9%D8%A7%D9%85%2068-70.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%A7%D9%84%D8%A3%D8%B9%D8%B1%D8%A7%D9%81%20201-206.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D9%8A%D9%88%D9%86%D8%B3%2062-93.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D9%8A%D9%88%D8%B3%D9%81%201-18%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%B5%D9%86%20%D8%B9%D8%A7%D9%85%201977%D9%85%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A3%D8%AE%D8%B1%D9%89.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%B1%D8%B9%D8%AF%2015-29.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%2023-39%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D8%AC%D8%B1%2085-99%20%D9%88%D8%A7%D9%84%D9%86%D8%AD%D9%84%201-9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%AD%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D9%85%20%D8%AA%D9%86%D9%82%D9%8A%D8%AD%D9%87%D8%A7%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%A7%D9%84%D9%86%D8%AD%D9%84%201-14%20%D9%85%D9%86%20%D9%85%D9%86%D8%B2%D9%84%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%8A%D8%B3%D8%B1%D9%8A.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A1%201-25%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A3%D8%AE%D8%B1%D9%89.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%83%D9%87%D9%81%20107-110%20%D9%88%20%D9%85%D8%B1%D9%8A%D9%85%201-40.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%B7%D9%87%201-55.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D9%8A%D8%A7%D8%A1%2083-112%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%86%D9%88%D8%B1%2035-38.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%81%D8%B1%D9%82%D8%A7%D9%86%2045-77%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%86%D9%85%D9%84%2059-93.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B5%D8%B5%201-28%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D9%86%D8%A7%D8%AF%D8%B1%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%B9%D9%86%D9%83%D8%A8%D9%88%D8%AA%201-17%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D9%84%D9%82%D9%85%D8%A7%D9%86%2020-34.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%A3%D8%AD%D8%B2%D8%A7%D8%A8%2028-48.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D9%8A%D8%B3%201-83%20%D9%86%D8%A7%D8%AF%D8%B1%D8%A9%20%D8%AC%D8%AF%D8%A7%20%D8%A8%D8%AC%D9%88%D8%AF%D8%A9%20%D8%B9%D8%A7%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D9%81%D8%A7%D8%B7%D8%B1%201-15.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%B2%D9%85%D8%B1%2061-75%20%D9%88%D8%BA%D8%A7%D9%81%D8%B1%201-9%20%D9%88%D8%A2%D8%AE%D8%B1%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%BA%D8%A7%D9%81%D8%B1%201-17%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D9%81%D8%B5%D9%84%D8%AA%2030-39%20%D9%85%D9%86%20%D9%85%D9%86%D8%B2%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%AF%D8%A9%20%D8%B2%D9%8A%D9%86%D8%A8%20%D9%8A%D9%88%D9%86%D8%B3%20%D9%81%D9%89%20%D8%B0%D9%83%D8%B1%D9%89%20%D9%88%D8%A7%D9%84%D8%AF%D8%AA%D9%87%D8%A7/%D9%81%D8%B5%D9%84%D8%AA%2030-39%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A3%D8%AE%D8%B1%D9%89%20%D9%83%D8%A7%D9%85%D9%84%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D8%AC%D8%B1%D8%A7%D8%AA%201-8%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%85%D9%86%D8%B2%D9%84%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%81%D8%B1%D8%AC%201977.MP3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%86%D8%AC%D9%85%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A3%D9%85%D8%B3%D9%8A%D8%A9%20%D8%AF%D9%8A%D9%86%D9%8A%D8%A9%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D8%AC%D8%AF%D8%A7.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D9%85%D8%B1%2049-55%20%D9%88%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%201-29%20%D9%88%D8%A7%D9%84%D8%B6%D8%AD%D9%89%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D8%AD%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%201-78%20%D9%88%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9%D8%A9%201-26%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9%D8%A9%2074-96.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D9%85%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9%20%D8%B2%D9%8A%D9%86%D8%A8.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D8%A9%201-40%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86%205-22%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9/%D8%A7%D9%84%D9%86%D8%A8%D8%A3%2031-38.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%82.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B6%D8%AD%D9%8A.mp3", "https://archive.org/download/arab-p-2-p.net_20250613/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%86%D8%B3%D8%AE%20%D8%A3%D8%B5%D9%84%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%29/%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D9%8A%D8%B1%20%D9%85%D9%86%D9%82%D8%AD%D8%A9%20%D9%88%D8%A8%D8%AF%D9%88%D9%86%20%D8%B5%D8%AF%D9%89%20%D8%B5%D9%88%D8%AA/%D9%82%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A8%D9%85%D9%86%D8%B2%D9%84%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D8%A3%D8%A8%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF.mp3"]};
+const CDN="https://cdn.mp3quran.net/audio/";
+const RECITERS=[
+{name:"محمود خليل الحصري — مصر",server:CDN+"mahmoud-husary/r1/"},
+{name:"محمد صديق المنشاوي — مصر",server:CDN+"muhammad-minshawi/r1/"},
+{name:"عبد الباسط عبد الصمد — مصر",server:CDN+"abdulbasit-abdulsamad/r3/"},
+{name:"مصطفى إسماعيل — مصر",server:CDN+"mustafa-ismail/r1/"},
+{name:"محمد محمود الطبلاوي — مصر",server:CDN+"muhammad-tablawi/r1/"},
+{name:"محمد رفعت — مصر",server:CDN+"muhammad-refaat/r1/",surahs:[1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100],note:"تسجيلات محمد رفعت المتاحة 31 سورة فقط، وهي المعروضة هنا."},
+{name:"محمد عمران — مصر",tracks:OMRAN,note:"لا يوجد لمحمد عمران مصحف مرتل كامل؛ المعروض 43 تلاوة مجودة مما تيسر، كل تلاوة باسمها ونطاق آياتها، من المكتبة الشاملة لتلاواته على Archive.org."},
+{name:"مشاري راشد العفاسي — الكويت",server:CDN+"mishary-alafasy/r1/"},
+{name:"ماهر المعيقلي — السعودية",server:CDN+"maher-muaiqly/r1/"},
+{name:"عبد الرحمن السديس — السعودية",server:CDN+"abdulrahman-sudais/r1/"},
+{name:"سعد الغامدي — السعودية",server:CDN+"saad-ghamdi/r1/"},
+{name:"أبو بكر الشاطري — السعودية",server:CDN+"abubakr-shatri/r1/"}];
+$("reciter").innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${r.name}</option>`).join("");
 $("surahs").innerHTML=SURAHS.map((s,i)=>`<button class="surah" data-surah="${i+1}">${i+1}. سورة ${s}</button>`).join("");
 let showTafsir=false,currentSurah=1;
-async function loadSurah(n){currentSurah=n;$("surahSelect").value=n;$("readTitle").textContent="سورة "+SURAHS[n-1];$("read").textContent="جارٍ جلب الآيات…";
+function reciterTracks(r){if(r.tracks)return r.tracks.titles.map((t,i)=>({title:t,url:r.tracks.urls[i],surah:0}));
+const list=r.surahs||SURAHS.map((_,i)=>i+1);return list.map(n=>({title:"سورة "+SURAHS[n-1],url:r.server+String(n).padStart(3,"0")+".mp3",surah:n}))}
+function fillTracks(){const r=RECITERS[+$("reciter").value];const tracks=reciterTracks(r);
+$("trackSelect").innerHTML=tracks.map((t,i)=>`<option value="${i}">${esc(t.title)}</option>`).join("");
+$("reciterNote").textContent=r.note||""}
+$("reciter").onchange=fillTracks;
+function playTrack(idx){const r=RECITERS[+$("reciter").value];const tracks=reciterTracks(r);if(idx<0||idx>=tracks.length)return;
+$("trackSelect").value=idx;const t=tracks[idx];$("audio").src=t.url;$("audio").play().catch(()=>alert("تعذر تشغيل التلاوة. تحقق من الاتصال ثم حاول مرة أخرى."));
+if(t.surah)loadSurah(t.surah)}
+$("play").onclick=()=>playTrack(+$("trackSelect").value);
+$("nextTrack").onclick=()=>playTrack(+$("trackSelect").value+1);
+$("audio").addEventListener("ended",()=>playTrack(+$("trackSelect").value+1));
+async function loadSurah(n){currentSurah=n;$("readTitle").textContent="سورة "+SURAHS[n-1];$("read").textContent="جارٍ جلب الآيات…";
 try{const editions=showTafsir?"quran-uthmani,ar.muyassar":"quran-uthmani";const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/${editions}`);const j=await r.json();
 const text=j.data[0].ayahs,tafsir=showTafsir?j.data[1].ayahs:[];
-$("read").innerHTML=text.map((a,i)=>`<div class="ayah">${a.text} <i>﴿${a.numberInSurah}﴾</i></div>${showTafsir?`<div class="tafsir">${tafsir[i].text}</div>`:""}`).join("");
+$("read").innerHTML=text.map((a,i)=>`<div class="ayah">${esc(a.text)} <i>﴿${a.numberInSurah}﴾</i></div>${showTafsir?`<div class="tafsir">${esc(tafsir[i].text)}</div>`:""}`).join("");
 }catch(e){$("read").textContent="تعذر جلب السورة. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى."}}
 document.querySelectorAll("[data-surah]").forEach(b=>b.onclick=()=>loadSurah(+b.dataset.surah));
-$("surahSelect").onchange=e=>loadSurah(+e.target.value);
 $("tafsirBtn").onclick=()=>{showTafsir=!showTafsir;$("tafsirBtn").textContent=showTafsir?"إخفاء التفسير الميسر":"إظهار التفسير الميسر";loadSurah(currentSurah)};
-$("play").onclick=()=>{const r=RECITERS[+$("reciter").value];$("audio").src=`https://cdn.mp3quran.net/audio/${r[1]}/${String(currentSurah).padStart(3,"0")}.mp3`;$("audio").play()};
+
+const TARATEEL="https://qurango.net/radio/tarateel",TARATEEL_B="https://backup.qurango.net/radio/tarateel";
+const RADIO={
+SA:{name:"إذاعة القرآن الكريم — السعودية",sources:[["إذاعة القرآن الكريم — السعودية","https://stream.radiojar.com/0tpy1h0kxtzuv"],["إذاعة ترتيل للقرآن الكريم",TARATEEL],["إذاعة ترتيل للقرآن الكريم",TARATEEL_B]]},
+EG:{name:"إذاعة القرآن الكريم من القاهرة",sources:[["إذاعة القرآن الكريم من القاهرة","https://stream.radiojar.com/8s5u5tpdtwzuv"],["إذاعة ترتيل للقرآن الكريم",TARATEEL],["إذاعة ترتيل للقرآن الكريم",TARATEEL_B]]},
+AE:{name:"إذاعة القرآن الكريم من الشارقة",sources:[["إذاعة القرآن الكريم من الشارقة","https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio"],["إذاعة أوّاب للقرآن الكريم — دبي","https://awwabradio.com/dubai"],["إذاعة ترتيل للقرآن الكريم",TARATEEL]]},
+QA:{name:"إذاعة أوّاب للقرآن الكريم — الدوحة",sources:[["إذاعة أوّاب للقرآن الكريم — الدوحة","https://awwabradio.com/doha"],["أوّاب زمان — الدوحة","https://awwabradio.com/doha-z"],["إذاعة ترتيل للقرآن الكريم",TARATEEL]]},
+KW:{name:"راديو القرآن الكريم — الكويت",sources:[["راديو القرآن الكريم — الكويت","https://radio.mp3islam.com/listen/quran_radio/radio.mp3"],["إذاعة أوّاب للقرآن الكريم — الكويت","https://awwabradio.com/kuwait"],["إذاعة ترتيل للقرآن الكريم",TARATEEL]]},
+BH:{name:"إذاعة أوّاب للقرآن الكريم — المنامة",sources:[["إذاعة أوّاب للقرآن الكريم — المنامة","https://awwabradio.com/manama"],["أوّاب زمان — المنامة","https://awwabradio.com/manama-z"],["إذاعة ترتيل للقرآن الكريم",TARATEEL]]},
+OM:{name:"إذاعة القرآن الكريم — عُمان",sources:[["إذاعة القرآن الكريم — عُمان","https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8"],["إذاعة أوّاب للقرآن الكريم — مسقط","https://awwabradio.com/muscat"],["إذاعة ترتيل للقرآن الكريم",TARATEEL]]}};
+const RADIO_COUNTRIES={SA:"السعودية",EG:"مصر",AE:"الإمارات",QA:"قطر",KW:"الكويت",BH:"البحرين",OM:"عُمان"};
+$("radioCountry").innerHTML=Object.keys(RADIO).map(k=>`<option value="${k}">${RADIO_COUNTRIES[k]}</option>`).join("");
+let radioIdx=0,radioTimer=null,radioPlaying=false;
+function syncRadioCountry(){const code=RADIO[city.code]?city.code:"SA";$("radioCountry").value=code;radioIdx=0;updateRadioName()}
+function updateRadioName(){$("radioName").textContent=RADIO[$("radioCountry").value].name}
+$("radioCountry").onchange=()=>{radioIdx=0;updateRadioName();if(radioPlaying)playRadio()};
+function playRadio(){const st=RADIO[$("radioCountry").value];if(radioIdx>=st.sources.length){$("radioStatus").textContent="تعذر تشغيل جميع مصادر هذه الإذاعة الآن. تحقق من الاتصال ثم حاول مرة أخرى.";radioPlaying=false;return}
+const[name,url]=st.sources[radioIdx];radioPlaying=true;
+$("radioStatus").textContent=`جارٍ الاتصال بـ${name}…`;
+const a=$("radioAudio");a.src=url;a.play().catch(()=>radioFail());
+clearTimeout(radioTimer);radioTimer=setTimeout(()=>{if(a.paused||a.readyState<2)radioFail()},12000)}
+function radioFail(){if(!radioPlaying)return;clearTimeout(radioTimer);radioIdx++;playRadio()}
+$("radioAudio").addEventListener("playing",()=>{clearTimeout(radioTimer);const st=RADIO[$("radioCountry").value];$("radioStatus").textContent=`يعمل الآن: ${st.sources[Math.min(radioIdx,st.sources.length-1)][0]}`});
+$("radioAudio").addEventListener("error",radioFail);
+$("radioPlay").onclick=()=>{radioIdx=0;playRadio()};
+$("radioNext").onclick=()=>{radioIdx++;playRadio()};
+$("radioStop").onclick=()=>{radioPlaying=false;clearTimeout(radioTimer);$("radioAudio").pause();$("radioAudio").removeAttribute("src");$("radioAudio").load();$("radioStatus").textContent="توقفت الإذاعة."};
+
+const SURAH_PAGE=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604,604];
+const JUZ_PAGE=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+let mushafPage=+localStorage.getItem("mushafPage")||1,mushafZoom=false;
+$("mushafSurah").innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">سورة ${s} — صفحة ${SURAH_PAGE[i]}</option>`).join("");
+$("mushafJuz").innerHTML=JUZ_PAGE.map((p,i)=>`<option value="${i+1}">الجزء ${i+1} — صفحة ${p}</option>`).join("");
+function juzOfPage(p){let j=1;JUZ_PAGE.forEach((jp,i)=>{if(p>=jp)j=i+1});return j}
+function surahOfPage(p){let s=1;SURAH_PAGE.forEach((sp,i)=>{if(p>=sp)s=i+1});return s}
+function showMushaf(page){mushafPage=Math.max(1,Math.min(604,page));localStorage.setItem("mushafPage",mushafPage);
+const s=surahOfPage(mushafPage);
+$("mushafLabel").textContent=`صفحة ${mushafPage} من 604 — الجزء ${juzOfPage(mushafPage)} — سورة ${SURAHS[s-1]}`;
+$("mushafSurah").value=s;$("mushafJuz").value=juzOfPage(mushafPage);
+const bm=+localStorage.getItem("mushafBookmark")||0;
+$("mushafBookmark").textContent=`العلامة المرجعية: ${bm?"صفحة "+bm:"لم توضع بعد"} • آخر موضع قراءة: صفحة ${mushafPage}`;
+$("mushafStatus").textContent="جارٍ جلب الصفحة…";
+const img=$("mushafImg");img.style.width=mushafZoom?"200%":"100%";img.style.maxWidth=mushafZoom?"none":"100%";
+img.onload=()=>$("mushafStatus").textContent="";img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback="1";img.src=`https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main/light/p${mushafPage}.png`}else $("mushafStatus").textContent="تعذر جلب صفحة المصحف. تحقق من الاتصال ثم حاول مرة أخرى."};
+delete img.dataset.fallback;img.src=`https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main/light/p${mushafPage}.png`}
+$("mushafPrev").onclick=()=>showMushaf(mushafPage-1);
+$("mushafNext").onclick=()=>showMushaf(mushafPage+1);
+$("mushafSurah").onchange=e=>showMushaf(SURAH_PAGE[+e.target.value-1]);
+$("mushafJuz").onchange=e=>showMushaf(JUZ_PAGE[+e.target.value-1]);
+$("mushafGo").onclick=()=>showMushaf(+$("mushafPageInput").value||1);
+$("mushafAyahGo").onclick=async()=>{const s=+$("mushafSurah").value,a=+$("mushafAyahInput").value||1;
+if(a>AYAH_COUNTS[s-1])return alert(`سورة ${SURAHS[s-1]} فيها ${AYAH_COUNTS[s-1]} آية فقط.`);
+try{const r=await fetch(`https://api.quran.com/api/v4/verses/by_key/${s}:${a}?fields=page_number`);const j=await r.json();showMushaf(j.verse.page_number)}catch(e){alert("تعذر معرفة صفحة الآية. تحقق من الاتصال ثم حاول مرة أخرى.")}};
+$("mushafBookmarkBtn").onclick=()=>{localStorage.setItem("mushafBookmark",mushafPage);showMushaf(mushafPage)};
+$("mushafBookmarkGo").onclick=()=>{const bm=+localStorage.getItem("mushafBookmark")||0;if(bm)showMushaf(bm);else alert("لم توضع علامة مرجعية بعد.")};
+$("mushafZoom").onclick=()=>{mushafZoom=!mushafZoom;showMushaf(mushafPage)};
+$("mushafListen").onclick=()=>{switchTab("quran");const s=surahOfPage(mushafPage);const r=RECITERS[+$("reciter").value];const tracks=reciterTracks(r);const idx=tracks.findIndex(t=>t.surah===s);playTrack(idx>=0?idx:0)};
+$("mushafTafsir").onclick=async()=>{try{const r=await fetch(`https://api.quran.com/api/v4/verses/by_page/${mushafPage}?fields=verse_key&per_page=1`);const j=await r.json();const key=j.verses[0].verse_key.split(":");openTafsir(+key[0],+key[1])}catch(e){openTafsir(surahOfPage(mushafPage),1)}};
+const EDITIONS=[
+["مصحف المدينة المنورة (المتوفر هنا)","متوفر الآن في قسم المصحف: 604 صفحات، رواية حفص عن عاصم، صفحات مجمع الملك فهد لطباعة المصحف الشريف كما تصل من مرآة عامة لصفحات المجمع."],
+["طبعة المدينة 1405هـ","غير مدمجة. المتاح علناً منها حزمة عرض بخطوط الصفحات نحو 46 ميغابايت، ولم يتحقق لدينا مصدر صور صفحات بترخيص إعادة استخدام واضح يناسب هذا التطبيق، فلا ندعي توفرها هنا."],
+["طبعة الشمرلي","غير مدمجة. توجد نسخ مصورة متداولة على شبكة الإنترنت، لكن لم يتحقق لدينا مصدر قانوني مفتوح بترخيص إعادة استخدام واضح لصفحاتها، فلا نعرض صفحات لا نملك حق نشرها. لا يوجد في هذا التطبيق أي ادعاء باعتماد أزهري لأي طبعة."]];
+$("editions").innerHTML=EDITIONS.map(e=>`<div class="item"><b>${e[0]}</b><br>${e[1]}</div>`).join("");
+
+const TAFSIR_BOOKS=[[16,"التفسير الميسر — مجمع الملك فهد"],[14,"تفسير ابن كثير"],[91,"تفسير السعدي"],[15,"تفسير الطبري"],[90,"تفسير القرطبي"]];
+let tafsirSurah=2,tafsirAyah=255;
+$("tafsirSurah").innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">سورة ${s}</option>`).join("");
+$("tafsirBook").innerHTML=TAFSIR_BOOKS.map((b,i)=>`<option value="${i}">${b[1]}</option>`).join("");
+function fillTafsirAyahs(){$("tafsirAyah").innerHTML=Array.from({length:AYAH_COUNTS[tafsirSurah-1]},(_,i)=>`<option value="${i+1}">الآية ${i+1}</option>`).join("");$("tafsirAyah").value=tafsirAyah}
+async function loadTafsir(){$("tafsirSurah").value=tafsirSurah;fillTafsirAyahs();
+const book=TAFSIR_BOOKS[+$("tafsirBook").value];
+$("tafsirStatus").textContent=`${book[1]} — سورة ${SURAHS[tafsirSurah-1]}، الآية ${tafsirAyah}`;
+$("tafsirText").textContent="جارٍ جلب التفسير…";
+try{const[vr,tr]=await Promise.all([
+fetch(`https://api.quran.com/api/v4/verses/by_key/${tafsirSurah}:${tafsirAyah}?fields=text_uthmani`).then(r=>r.json()),
+fetch(`https://api.quran.com/api/v4/tafsirs/${book[0]}/by_ayah/${tafsirSurah}:${tafsirAyah}`).then(r=>r.json())]);
+$("tafsirAyahText").innerHTML=`${esc(vr.verse.text_uthmani)} <i>﴿${tafsirAyah}﴾</i>`;
+const tmp=document.createElement("div");tmp.innerHTML=tr.tafsir.text||"";$("tafsirText").textContent=tmp.textContent.trim()||"لا يوجد تفسير متاح لهذه الآية في هذا الكتاب.";
+}catch(e){$("tafsirText").textContent="تعذر جلب التفسير. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى."}}
+function openTafsir(s,a){tafsirSurah=s;tafsirAyah=a;switchTab("tafsir");loadTafsir()}
+$("tafsirSurah").onchange=e=>{tafsirSurah=+e.target.value;if(tafsirAyah>AYAH_COUNTS[tafsirSurah-1])tafsirAyah=1;loadTafsir()};
+$("tafsirAyah").onchange=e=>{tafsirAyah=+e.target.value;loadTafsir()};
+$("tafsirBook").onchange=loadTafsir;
+$("tafsirPrev").onclick=()=>{if(tafsirAyah>1)tafsirAyah--;else if(tafsirSurah>1){tafsirSurah--;tafsirAyah=AYAH_COUNTS[tafsirSurah-1]}loadTafsir()};
+$("tafsirNext").onclick=()=>{if(tafsirAyah<AYAH_COUNTS[tafsirSurah-1])tafsirAyah++;else if(tafsirSurah<114){tafsirSurah++;tafsirAyah=1}loadTafsir()};
+const SHEIKHS=[["الشيخ محمد متولي الشعراوي","خواطر الشعراوي تفسير"],["الشيخ محمد راتب النابلسي","محمد راتب النابلسي تفسير"],["الشيخ عمر عبد الكافي","عمر عبد الكافي تفسير"],["الشيخ صالح المغامسي","صالح المغامسي تفسير"]];
+$("tafsirVideos").innerHTML=SHEIKHS.map((s,i)=>`<button class="secondary" data-sheikh="${i}">${s[0]}</button>`).join("");
+document.querySelectorAll("[data-sheikh]").forEach(b=>b.onclick=()=>{const q=encodeURIComponent(`${SHEIKHS[+b.dataset.sheikh][1]} سورة ${SURAHS[tafsirSurah-1]} الآية ${tafsirAyah}`);window.open(`https://www.youtube.com/results?search_query=${q}`,"_blank")});
+
+let fullQuran=null;
+async function getFullQuran(){if(fullQuran)return fullQuran;
+try{const cached=localStorage.getItem("fullQuran");if(cached){fullQuran=JSON.parse(cached);return fullQuran}}catch(e){}
+const r=await fetch("https://api.quran.com/api/v4/quran/verses/uthmani");const j=await r.json();
+fullQuran=j.verses.map(v=>{const[s,a]=v.verse_key.split(":").map(Number);return{s,a,text:v.text_uthmani}});
+try{localStorage.setItem("fullQuran",JSON.stringify(fullQuran))}catch(e){}
+return fullQuran}
+const normalize=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A\s]/g," ").replace(/\s+/g," ").trim();
+$("memSurah").innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">سورة ${s}</option>`).join("");
+$("simSurah").innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">سورة ${s}</option>`).join("");
+$("simSurah").value=2;
+let memAyahs=[],memRevealedWords=0;
+async function memLoad(){const s=+$("memSurah").value;let from=Math.max(1,+$("memFrom").value||1),to=Math.min(AYAH_COUNTS[s-1],+$("memTo").value||from);if(to<from)to=from;
+$("memText").innerHTML="<p class='small'>جارٍ جلب الآيات…</p>";
+try{const q=await getFullQuran();memAyahs=q.filter(v=>v.s===s&&v.a>=from&&v.a<=to);memRevealedWords=0;renderMem();
+localStorage.setItem("memProgress",JSON.stringify({s,from,to,at:Date.now()}))}catch(e){$("memText").innerHTML="<p class='small'>تعذر جلب الآيات. تحقق من الاتصال ثم حاول مرة أخرى.</p>"}}
+function memTotalWords(){return memAyahs.reduce((n,v)=>n+v.text.split(/\s+/).length,0)}
+function renderMem(){let remaining=memRevealedWords;
+$("memText").innerHTML=memAyahs.map(v=>{const words=v.text.split(/\s+/);const shown=words.map(w=>{if(remaining>0){remaining--;return esc(w)}return `<span class="hiddenWord">${esc(w)}</span>`}).join(" ");
+return `<div class="ayah">${shown} <i>﴿${v.a}﴾</i></div>`}).join("");
+const total=memTotalWords();$("memProgress").textContent=total?`كُشف ${Math.min(memRevealedWords,total)} من ${total} كلمة (${Math.round(Math.min(memRevealedWords,total)/total*100)}٪). سمّع من حفظك ثم اكشف للتحقق.`:""}
+$("memLoad").onclick=memLoad;
+$("memRevealWord").onclick=()=>{memRevealedWords=Math.min(memTotalWords(),memRevealedWords+1);renderMem()};
+$("memRevealAyah").onclick=()=>{let acc=0;for(const v of memAyahs){acc+=v.text.split(/\s+/).length;if(memRevealedWords<acc){memRevealedWords=acc;break}}renderMem()};
+$("memHide").onclick=()=>{memRevealedWords=0;renderMem()};
+let quizAnswer="";
+$("quizStart").onclick=async()=>{try{const q=await getFullQuran();const pool=memAyahs.length>=4?memAyahs:q.filter(v=>v.text.split(/\s+/).length>=6);
+const target=pool[Math.floor(Math.random()*pool.length)];const words=target.text.split(/\s+/);const cut=Math.max(2,Math.floor(words.length/2));
+quizAnswer=words.slice(cut).join(" ");
+const opts=[quizAnswer];while(opts.length<4){const v=q[Math.floor(Math.random()*q.length)];const w=v.text.split(/\s+/);if(w.length<4)continue;const cand=w.slice(Math.floor(w.length/2)).join(" ");if(!opts.includes(cand))opts.push(cand)}
+opts.sort(()=>Math.random()-.5);
+$("quizBox").innerHTML=`<div class="ayah">${esc(words.slice(0,cut).join(" "))} … <i>﴿${target.a}﴾</i></div><p class="small">سورة ${SURAHS[target.s-1]}، الآية ${target.a}. اختر إكمال الآية:</p><div class="list">${opts.map(o=>`<button class="secondary quizOpt" style="text-align:right;line-height:1.9">${esc(o)}</button>`).join("")}</div><p class="small" id="quizResult"></p>`;
+document.querySelectorAll(".quizOpt").forEach(b=>b.onclick=()=>{const ok=b.textContent===quizAnswer;$("quizResult").textContent=ok?"أحسنت، إجابة صحيحة.":"ليست الإجابة الصحيحة. الإكمال الصحيح: "+quizAnswer;
+const score=JSON.parse(localStorage.getItem("quizScore")||'{"right":0,"total":0}');score.total++;if(ok)score.right++;localStorage.setItem("quizScore",JSON.stringify(score))});
+}catch(e){$("quizBox").textContent="تعذر جلب الآيات. تحقق من الاتصال ثم حاول مرة أخرى."}};
+$("simGo").onclick=async()=>{const s=+$("simSurah").value,a=+$("simAyah").value||1;
+if(a>AYAH_COUNTS[s-1])return alert(`سورة ${SURAHS[s-1]} فيها ${AYAH_COUNTS[s-1]} آية فقط.`);
+$("simResults").innerHTML="<p class='small'>جارٍ البحث في المصحف كله…</p>";
+try{const q=await getFullQuran();const target=q.find(v=>v.s===s&&v.a===a);const tw=new Set(normalize(target.text).split(" "));
+const scored=q.filter(v=>!(v.s===s&&v.a===a)).map(v=>{const w=new Set(normalize(v.text).split(" "));let inter=0;tw.forEach(x=>{if(w.has(x))inter++});
+const union=new Set([...tw,...w]).size;return{v,score:union?inter/union:0}}).sort((x,y)=>y.score-x.score).slice(0,12);
+$("simResults").innerHTML=`<div class="item result"><b>الآية المطلوبة: سورة ${SURAHS[s-1]}، الآية ${a}</b><div class="ayah">${esc(target.text)}</div></div>`+
+scored.map(({v,score})=>{const w=new Set(normalize(v.text).split(" "));const diff=[...tw].filter(x=>!w.has(x));
+return `<div class="item"><b>سورة ${SURAHS[v.s-1]}، الآية ${v.a}</b> — تشابه ${Math.round(score*100)}٪<div class="ayah">${esc(v.text)}</div>${diff.length?`<p class="small">كلمات في الآية المطلوبة ليست هنا: ${esc(diff.join("، "))}</p>`:""}</div>`}).join("");
+}catch(e){$("simResults").innerHTML="<p class='small'>تعذر البحث. تحقق من الاتصال ثم حاول مرة أخرى.</p>"}};
+$("wordGo").onclick=async()=>{const word=normalize($("wordSearch").value);if(!word)return;
+$("wordResults").innerHTML="<p class='small'>جارٍ البحث…</p>";
+try{const q=await getFullQuran();const hits=q.filter(v=>normalize(v.text).includes(word)).slice(0,50);
+$("wordResults").innerHTML=hits.length?`<p class="small">وجدنا ${hits.length} آية${hits.length===50?" (أول خمسين)":""} فيها «${esc($("wordSearch").value)}»:</p>`+hits.map(v=>`<div class="item"><b>سورة ${SURAHS[v.s-1]}، الآية ${v.a}</b><div class="ayah">${esc(v.text)}</div></div>`).join(""):"<p class='small'>لم توجد آيات فيها هذه الكلمة بهذه الصيغة. جرّب صيغة أخرى دون تشكيل.</p>";
+}catch(e){$("wordResults").innerHTML="<p class='small'>تعذر البحث. تحقق من الاتصال ثم حاول مرة أخرى.</p>"}};
+const TOPICS=[
+["الإيمان والتوحيد","آيات في توحيد الله وأسمائه وصفاته وأركان الإيمان.","2:255,3:18,59:22,112:1,2:285,49:15"],
+["الصلاة والعبادة","آيات في إقامة الصلاة وأثرها وذكر الله.","2:43,2:238,20:14,29:45,11:114,2:152,13:28"],
+["الصبر والابتلاء","آيات في الصبر على البلاء والثبات والفرج بعد الشدة.","2:153,2:155,3:200,39:10,94:5,94:6,103:3"],
+["الرحمة والمغفرة","آيات في سعة رحمة الله وباب التوبة والمغفرة.","21:107,39:53,7:156,6:54,66:8,3:135"],
+["الأخلاق والمعاملة","آيات في مكارم الأخلاق وحسن معاملة الناس.","68:4,49:11,49:12,41:34,31:18,16:90,4:58"],
+["بر الوالدين والأسرة","آيات في بر الوالدين والمودة والرحمة في الأسرة.","17:23,31:14,30:21,4:1,25:74"],
+["الصدقة والمال","آيات في الإنفاق والزكاة وأثر الصدقة.","2:261,2:274,9:60,57:7,34:39"],
+["العلم والقرآن","آيات في فضل العلم وتدبر القرآن وتلاوته.","96:1,20:114,39:9,58:11,15:9,47:24,73:4"],
+["قصص الأنبياء","مواضع من قصص الأنبياء عليهم السلام للعبرة.","12:111,11:120,18:13,28:7,21:69,19:16,7:59"],
+["الآخرة والحساب","آيات في الموت والبعث والحساب والجزاء.","3:185,99:7,99:8,56:88,2:281,18:49"],
+["الدعاء والتوكل","آيات في الدعاء وقرب الله والتوكل عليه.","2:186,40:60,3:159,65:3,14:7"],
+["العدل والحقوق","آيات في العدل وأداء الحقوق والنهي عن الظلم.","4:135,5:8,42:15,2:282,49:9"]];
+$("topics").innerHTML=TOPICS.map(t=>`<div class="item"><b>${t[0]}</b><br>${t[1]}<div class="chips" style="margin-top:8px">${t[2].split(",").map(ref=>{const[s,a]=ref.split(":");return `<button class="secondary" data-topic-ref="${ref}">سورة ${SURAHS[s-1]} ${a}</button>`}).join("")}</div></div>`).join("");
+document.querySelectorAll("[data-topic-ref]").forEach(b=>b.onclick=()=>{const[s,a]=b.dataset.topicRef.split(":").map(Number);openTafsir(s,a)});
+const QIRAAT=[
+["نافع المدني","المدينة المنورة","قالون","ورش","من أشهر أصوله تسهيل الهمز في مواضع، وورش خاصة مشهور بنقل حركة الهمز، وتقليل الألفات، وترقيق الراءات، وإطالة المد في مواضع معلومة."],
+["عبد الله بن كثير المكي","مكة المكرمة","البزي","قنبل","مشهور بصلة ميم الجمع وهاء الكناية في مواضع، وتسهيل الهمزة الثانية من الهمزتين في كلمة، وقلة الإمالة."],
+["أبو عمرو بن العلاء البصري","البصرة","الدوري","السوسي","مشهور بالإدغام الكبير خاصة في رواية السوسي، وتسهيل الهمز أو إبداله في مواضع، وله إمالة وتقليل في مواضع معلومة."],
+["عبد الله بن عامر الشامي","دمشق","هشام","ابن ذكوان","له أحكام خاصة في الهمزتين، ومواضع إمالة وسكت عند هشام، وفروق فرشية مشهورة في مواضع محدودة."],
+["عاصم بن أبي النجود الكوفي","الكوفة","شعبة","حفص","رواية حفص عنه هي الأشهر انتشاراً في العالم اليوم، وهي رواية مصحف المدينة المستعمل في هذا التطبيق. وبين شعبة وحفص فروق معلومة في الأصول والفرش."],
+["حمزة بن حبيب الزيات الكوفي","الكوفة","خلف","خلاد","مشهور بالإمالة الكثيرة، والسكت على الهمز في مواضع، وأحكام خاصة في الوقف على الهمز والإدغام."],
+["علي بن حمزة الكسائي الكوفي","الكوفة","أبو الحارث","الدوري","مشهور بإمالة هاء التأنيث عند الوقف في مواضع، وإمالات معلومة، والدوري هنا راوٍ عنه وهو نفسه راوي أبي عمرو."],
+["أبو جعفر يزيد بن القعقاع المدني","المدينة المنورة","ابن وردان","ابن جماز","من أئمة المدينة، قريب في كثير من الأصول من نافع، وله تسهيل وإخفاء وإدغام في مواضع خاصة به."],
+["يعقوب بن إسحاق الحضرمي البصري","البصرة","رويس","روح","يوافق أبا عمرو في أصول كثيرة، وله مواضع خاصة في الهمز والحركات والوقف بهاء السكت في مواضع معلومة."],
+["خلف بن هشام البزار (خلف العاشر)","بغداد","إسحاق","إدريس","هو نفسه خلف الراوي عن حمزة، وله قراءة مستقلة عاشرة وافق فيها الكوفيين في كثير من الأصول كالإمالة وأحكام الهمز."]];
+$("qiraat").innerHTML=QIRAAT.map(q=>`<div class="item"><b>${q[0]}</b> — ${q[1]}<br>الراويان: ${q[2]} و${q[3]}<br>${q[4]}</div>`).join("");
+$("qiraatNote").textContent="هذا عرض تعريفي مختصر من المعرفة العامة المشهورة في كتب القراءات، وليس مرجعاً معتمداً لتعلم القراءات ولا يغني عن التلقي عن شيخ متقن. القراءات العشر متواترة عند أهل هذا الفن: سبع مشهورة أولاً، ثم ثلاثة متممة للعشر هي قراءات أبي جعفر ويعقوب وخلف العاشر، ولكل إمام راويان مشهوران فتلك عشرون رواية. الفروق بينها تدور غالباً على النطق والمد والإدغام وتسهيل الهمز والإمالة وبعض الألفاظ المحدودة، وكلها موافقة لرسم المصحف العثماني ووجه من العربية.";
 
 const ADHKAR={
-morning:[["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",1],["سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.",3],["سبحان الله وبحمده.",100],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",10]],
-evening:[["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",1],["أعوذ بكلمات الله التامات من شر ما خلق.",3],["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",3],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.",3],["سبحان الله وبحمده.",100]],
-sleep:[["باسمك اللهم أموت وأحيا.",1],["اللهم قني عذابك يوم تبعث عبادك.",3],["سبحان الله، والحمد لله، والله أكبر.",33],["اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.",1]]};
-function renderAdhkar(kind){$("adhkarList").innerHTML=ADHKAR[kind].map((x,i)=>`<div class="dhikr"><button data-count="${x[1]}">0 / ${x[1]}</button>${x[0]}</div>`).join("");
-document.querySelectorAll("[data-count]").forEach(b=>{let n=0;b.onclick=()=>{n=Math.min(+b.dataset.count,n+1);b.textContent=`${n} / ${b.dataset.count}`;if(n===+b.dataset.count)b.textContent="تم ✓"}})}
+morning:[["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",1],["سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.",3],["سبحان الله وبحمده.",100],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",10],["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",3],["أعوذ بكلمات الله التامات من شر ما خلق.",3]],
+evening:[["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",1],["أعوذ بكلمات الله التامات من شر ما خلق.",3],["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",3],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.",3],["سبحان الله وبحمده.",100],["سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1]],
+sleep:[["باسمك اللهم أموت وأحيا.",1],["اللهم قني عذابك يوم تبعث عبادك.",3],["سبحان الله، والحمد لله، والله أكبر.",33],["اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.",1],["آية الكرسي: الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم.",1]],
+prayer:[["أستغفر الله.",3],["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.",1],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون.",1],["سبحان الله.",33],["الحمد لله.",33],["الله أكبر.",33],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",1],["آية الكرسي: الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم.",1]]};
+function renderAdhkar(kind){$("adhkarList").innerHTML=ADHKAR[kind].map(x=>`<div class="dhikr"><button data-count="${x[1]}">0 / ${x[1]}</button>${x[0]}</div>`).join("");
+document.querySelectorAll("[data-count]").forEach(b=>{let n=0;b.onclick=()=>{n=Math.min(+b.dataset.count,n+1);b.textContent=n===+b.dataset.count?"تم ✓":`${n} / ${b.dataset.count}`;if(n===+b.dataset.count&&navigator.vibrate)navigator.vibrate(60)}})}
 document.querySelectorAll("[data-adhkar]").forEach(b=>b.onclick=()=>renderAdhkar(b.dataset.adhkar));
+let tasbih=0,tasbihTotal=+localStorage.getItem("tasbihTotal")||0;
+function renderTasbih(){$("tasbihCount").textContent=tasbih;$("tasbihTotal").textContent=`الذكر: ${$("tasbihDhikr").value} • الهدف ${$("tasbihTarget").value} • مجموع تسبيحك المحفوظ على الجهاز: ${tasbihTotal}`}
+$("tasbihBtn").onclick=()=>{tasbih++;tasbihTotal++;localStorage.setItem("tasbihTotal",tasbihTotal);
+if(tasbih>=+$("tasbihTarget").value){if(navigator.vibrate)navigator.vibrate([80,60,80]);alert(`أتممت ${$("tasbihTarget").value} من «${$("tasbihDhikr").value}». تقبل الله.`);tasbih=0}
+renderTasbih()};
+$("tasbihReset").onclick=()=>{tasbih=0;renderTasbih()};
+$("tasbihDhikr").onchange=()=>{tasbih=0;renderTasbih()};
+$("tasbihTarget").onchange=renderTasbih;
+
+function renderImsakiya(){const p=cityParts();let start=null;
+for(let i=-40;i<400;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const h=hijriParts(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+if(h.month===9&&h.day===1){start={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),hy:h.year};if(i>=-40&&i<=0)break;if(i>0)break}}
+if(!start){$("ramadanNote").textContent="تعذر تحديد رمضان القادم على هذا الجهاز.";$("imsakiya").innerHTML="";return}
+const rows=[];let days=0;
+for(let i=0;i<31;i++){const d=new Date(Date.UTC(start.y,start.m-1,start.d+i));const h=hijriParts(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+if(h.month!==9)break;days++;
+const t=compute(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+const isToday=d.getUTCFullYear()===p.year&&d.getUTCMonth()+1===p.month&&d.getUTCDate()===p.day;
+rows.push(`<tr class="${isToday?"today":""}"><td>${h.day} رمضان</td><td>${d.getUTCDate()}/${d.getUTCMonth()+1}</td><td>${fmt(t[0]-10)}</td><td>${fmt(t[0])}</td><td>${fmt(t[2])}</td><td>${fmt(t[3])}</td><td>${fmt(t[4])}</td><td>${fmt(t[5])}</td></tr>`)}
+$("ramadanNote").textContent=`إمساكية رمضان ${start.hy} هـ في ${city.name} — ${city.country} (${days} يوماً بحسب تقويم أم القرى على الجهاز).`;
+$("imsakiya").innerHTML=`<tr><th>اليوم</th><th>الميلادي</th><th>الإمساك</th><th>الفجر</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr>`+rows.join("")}
 
 function qiblaBearing(){const kaabaLat=dtr(21.4225),kaabaLng=dtr(39.8262),lat=dtr(city.lat),dl=kaabaLng-dtr(city.lng);
 return fix(rtd(Math.atan2(Math.sin(dl),Math.cos(lat)*Math.tan(kaabaLat)-Math.sin(lat)*Math.cos(dl))),360)}
@@ -158,8 +580,38 @@ $("compassBtn").onclick=async()=>{try{if(typeof DeviceOrientationEvent!=="undefi
 window.addEventListener("deviceorientation",e=>{heading=e.webkitCompassHeading??(e.alpha===null?null:360-e.alpha);renderQibla()},true);
 $("compassBtn").textContent="البوصلة مفعلة";}catch(e){alert("تعذر تفعيل البوصلة. يمكنك الاعتماد على زاوية القبلة المعروضة.")}};
 
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));window.scrollTo(0,0)});
-fillCities();renderTimes();renderAdhkar("morning");loadSurah(1);setInterval(renderTimes,1000);
+function haversine(lat1,lng1,lat2,lng2){const R=6371000,a=Math.sin(dtr(lat2-lat1)/2)**2+Math.cos(dtr(lat1))*Math.cos(dtr(lat2))*Math.sin(dtr(lng2-lng1)/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
+async function searchMosques(lat,lng,label){$("mosqueStatus").textContent=`يُبحث عن مساجد حول ${label}…`;$("mosqueList").innerHTML="";
+const query=`[out:json][timeout:25];(node["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${lat},${lng});way["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${lat},${lng}););out center tags;`;
+try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(query),headers:{"Content-Type":"application/x-www-form-urlencoded"}});
+const j=await r.json();const items=(j.elements||[]).map(e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)return null;
+return{name:e.tags?.["name:ar"]||e.tags?.name||"مسجد",lat:la,lng:lo,dist:haversine(lat,lng,la,lo)}}).filter(Boolean).sort((a,b)=>a.dist-b.dist).slice(0,30);
+$("mosqueStatus").textContent=items.length?`أقرب المساجد حول ${label}، مرتبة بالمسافة:`:`لم توجد مساجد مسجلة حول ${label} في نطاق 3 كيلومترات.`;
+$("mosqueList").innerHTML=items.map(m=>`<div class="item"><b>${esc(m.name)}</b><br>المسافة نحو ${m.dist<1000?Math.round(m.dist)+" متر":(m.dist/1000).toFixed(1)+" كيلومتر"} • <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}">الاتجاهات</a></div>`).join("");
+}catch(e){$("mosqueStatus").textContent="تعذر البحث عن المساجد. تحقق من الاتصال ثم حاول مرة أخرى."}}
+$("mosqueCity").onclick=()=>searchMosques(city.lat,city.lng,`مركز ${city.name}`);
+$("mosqueGps").onclick=()=>{if(!navigator.geolocation)return alert("الموقع غير متاح في هذا المتصفح.");
+navigator.geolocation.getCurrentPosition(p=>searchMosques(p.coords.latitude,p.coords.longitude,"موقعك"),()=>alert("تعذر الحصول على الموقع. اسمح للمتصفح باستخدام الموقع ثم حاول مرة أخرى."),{enableHighAccuracy:true,timeout:10000})};
+
+const SOURCES=[
+"نص الآيات والتفسير: واجهة Quran.com وواجهة AlQuran Cloud — النص بالرسم العثماني، وكتب التفسير المعروضة بأسماء مؤلفيها في قسم التفسير.",
+"صفحات المصحف: مصحف المدينة المنورة، مجمع الملك فهد لطباعة المصحف الشريف، عبر مرآة عامة لصفحات المجمع على GitHub وjsDelivr. لا يدعي التطبيق ختماً أو اعتماداً أزهرياً.",
+"تلاوات القرآن: MP3Quran لمعظم القراء، وتلاوات محمد عمران من المكتبة الشاملة لتلاواته على Archive.org، وتسجيلات محمد رفعت المتاحة من MP3Quran. حقوق التسجيلات لأصحابها ومصادرها.",
+"الأذان: تسجيلات مؤذنين من مصادر عامة مذكورة بأسماء أصحابها في قسم التنبيهات، منها مستودع adhan-mp3 على GitHub ومواد على Archive.org.",
+"إذاعة القرآن: بث مباشر من محطات كل بلد كما هي مسماة في قسم الإذاعة، منها RadioJar وQurango وأوّاب وغيرها بحسب البلد، مع بدائل بأسمائها الحقيقية.",
+"الطقس: Open-Meteo. أقرب المساجد: OpenStreetMap عبر Overpass API، وبيانات الخرائط لمساهمي OpenStreetMap بموجب رخصة ODbL.",
+"مواقيت الصلاة والقبلة والإمساكية: حسابات فلكية تعمل على جهازك نفسه دون مصدر خارجي، بطريقة الحساب الخاصة بكل بلد كما هي مكتوبة في قسم الصلاة.",
+"المتشابهات: توليد آلي بحساب التشابه النصي بين الآيات من نص Quran.com، وهو أداة مراجعة لا مرجع معتمد في علم المتشابهات.",
+"موضوعات الآيات والقراءات العشر: تصنيف وعرض تعريفي معدّان لهذا التطبيق من المعرفة العامة، وليسا منقولين عن مرجع معتمد ولا يغنيان عن أهل العلم.",
+"التسميع: تسميع يدوي تفاعلي داخل التطبيق، ولا يوجد فيه تعرف صوتي على التلاوة.",
+"لا يجمع التطبيق حسابات ولا إعلانات ولا تتبعاً، وبيانات الحفظ والتقدم والإعدادات محفوظة على جهازك فقط."];
+$("sources").innerHTML=SOURCES.map(s=>`<div class="item">${s}</div>`).join("");
+
+function switchTab(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab===id));window.scrollTo(0,0);
+if(id==="mushaf")showMushaf(mushafPage)}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+fillCities();fillTracks();initAlerts();syncRadioCountry();renderTimes();loadWeather();renderAdhkar("morning");renderTasbih();renderImsakiya();loadSurah(1);loadTafsir();setInterval(renderTimes,1000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
