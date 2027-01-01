@@ -45,10 +45,16 @@ nav button .ic{display:block;font-size:20px;margin-bottom:2px}
 nav button.active{background:#d9b45b22;color:var(--gold2)}
 .mushafWrap{text-align:center}
 .mushafWrap img{width:100%;max-width:640px;border-radius:10px;background:#fff;box-shadow:0 12px 40px #000a}
-.ayahs{font-family:"Traditional Arabic","Amiri Quran",serif;font-size:var(--ayahSize,28px);line-height:2.2;text-align:justify}
-.ayah{cursor:pointer;border-radius:8px;padding:2px 4px}
-.ayah:hover{background:#ffffff14}.ayah.current{background:#d9b45b33;outline:1px solid #d9b45b88}
-.ayah .num{color:var(--gold);font-size:.62em;vertical-align:middle}
+.reader{--paper:#f7efdb;--paperInk:#2b2113;--paperLine:#c9a959;background:linear-gradient(180deg,#fffaf0,var(--paper));color:var(--paperInk);border:1px solid #d9c48f;border-radius:14px;padding:22px 18px;box-shadow:inset 0 0 0 4px #fff8,0 8px 24px #0005}
+.reader.sepia{--paper:#ecd9ae;--paperInk:#3a2a12}.reader.night{--paper:#17251f;--paperInk:#f1e6c8;--paperLine:#8a713a;background:linear-gradient(180deg,#1d3028,var(--paper))}
+.readerHead{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--paperLine);padding-bottom:8px;margin-bottom:14px;font-size:13px;font-weight:700}
+.surahHead{text-align:center;font-family:"Traditional Arabic","Amiri Quran",serif;font-size:1.25em;font-weight:700;margin:18px 0 10px;padding:7px;border:1px solid var(--paperLine);border-radius:999px;background:#d9b45b22}
+.marker{display:block;text-align:center;font-size:13px;font-weight:700;color:#8a6420;margin:14px 0 4px}.reader.night .marker{color:var(--gold2)}
+.ayahs{font-family:"Traditional Arabic","Amiri Quran","Scheherazade New",serif;font-size:var(--ayahSize,30px);line-height:2.25;text-align:justify}
+.ayah{cursor:pointer;border-radius:8px;padding:2px 3px}
+.ayah:hover{background:#d9b45b2b}.ayah.current{background:#d9b45b55;outline:1px solid #b08c35}
+.ayah .num{color:#9a6b16;font-size:.58em;vertical-align:middle;white-space:nowrap}.reader.night .ayah .num{color:var(--gold2)}
+.modeBtn[aria-pressed="true"]{outline:2px solid var(--gold)}
 .dhikr{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:#00000022}
 .dhikr p{margin:0 0 10px;font-size:19px;line-height:2;font-family:"Traditional Arabic",serif}
 .dhikr.done{opacity:.55}.dhikr.done p{text-decoration:line-through;text-decoration-color:#d9b45b88}
@@ -122,12 +128,34 @@ a{color:var(--gold2)}
   <div class="card">
     <div class="row">
       <select id="surahSelect" aria-label="السورة"></select>
+      <select id="juzSelect" aria-label="الجزء" style="max-width:130px"></select>
       <input id="pageInput" type="number" min="1" max="604" placeholder="الصفحة ١ - ٦٠٤" style="max-width:130px">
       <button class="secondary fix" id="pageGo">اذهب</button>
     </div>
+    <div class="row" style="margin-top:8px">
+      <button class="secondary modeBtn" id="textMode" aria-pressed="true">📜 عرض نصي</button>
+      <button class="secondary modeBtn" id="imageMode" aria-pressed="false">🖼️ صورة المصحف</button>
+      <button class="ghost fix" id="fontMinus">أ−</button>
+      <button class="ghost fix" id="fontPlus">أ+</button>
+      <select id="paperTheme" aria-label="خلفية القراءة" style="max-width:140px">
+        <option value="">ورقي هادئ</option><option value="sepia">بني فاتح</option><option value="night">ليلي</option>
+      </select>
+    </div>
     <p class="small" id="mushafLabel" style="text-align:center;margin:10px 0 0"></p>
   </div>
-  <div class="card mushafWrap">
+  <div class="card" id="textCard">
+    <div class="reader" id="reader">
+      <div class="readerHead"><span id="readerRight"></span><span id="readerLeft"></span></div>
+      <div class="ayahs" id="ayahs">جارٍ تحميل نص الصفحة…</div>
+    </div>
+    <p class="small">اضغط أي آية لتثبيت موضعك عندها بدقة، فيُحفظ ويُزامَن. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
+    <div class="row">
+      <button id="nextPageText">الصفحة التالية ◀</button>
+      <button class="ghost fix" id="setBookmarkText">وضع علامة هنا</button>
+      <button class="secondary" id="prevPageText">▶ السابقة</button>
+    </div>
+  </div>
+  <div class="card mushafWrap" id="imageCard" style="display:none">
     <img id="mushafImg" alt="صفحة المصحف">
     <p class="small" id="mushafStatus"></p>
     <div class="row" style="margin-top:10px">
@@ -135,17 +163,7 @@ a{color:var(--gold2)}
       <button class="ghost fix" id="setBookmark">وضع علامة هنا</button>
       <button class="secondary" id="prevPage">▶ السابقة</button>
     </div>
-    <p class="small">يُحفظ موضعك تلقائياً عند كل صفحة، ويُزامَن سحابياً إن فعّلت المزامنة. صفحات مصحف المدينة المنورة، مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، تصل من مرآة عامة لصفحات المجمع. لا يدّعي التطبيق ختماً أو اعتماداً أزهرياً.</p>
-  </div>
-  <div class="card">
-    <h2>نص السورة</h2>
-    <div class="row">
-      <button class="secondary" id="loadText">تحميل نص السورة الحالية</button>
-      <button class="ghost fix" id="fontMinus">أ−</button>
-      <button class="ghost fix" id="fontPlus">أ+</button>
-    </div>
-    <p class="small">اضغط أي آية لتثبيت موضعك عندها. النص بالرسم العثماني من Quran.com.</p>
-    <div class="ayahs" id="ayahs"></div>
+    <p class="small">عرض ثانوي بصورة الصفحة. صفحات مصحف المدينة المنورة، مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، تصل من مرآة عامة لصفحات المجمع. لا يدّعي التطبيق ختماً أو اعتماداً أزهرياً.</p>
   </div>
   <div class="card">
     <h2>علاماتي</h2>
@@ -228,7 +246,7 @@ a{color:var(--gold2)}
     <p class="small"><b>آيفون:</b> افتح الرابط في Safari، اضغط زر المشاركة، اختر «إضافة إلى الشاشة الرئيسية».<br>
     <b>أندرويد:</b> افتح الرابط في Chrome، اضغط قائمة النقاط الثلاث، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>
     بعد أول فتح يعمل التطبيق دون اتصال بما حُمّل من صفحات ونصوص، وتتم المزامنة عند عودة الاتصال.</p>
-    <p class="small">المصادر: نص القرآن من Quran.com، صفحات المصحف من مرآة عامة لصفحات مجمع الملك فهد، الأذكار من حصن المسلم بتصرف في العرض. هذا التطبيق تجربتنا الخاصة وليس نسخة من أي تطبيق آخر.</p>
+    <p class="small">المصادر: نص القرآن بالرسم العثماني وبيانات الجزء والحزب من AlQuran Cloud، صفحات المصحف من مرآة عامة لصفحات مجمع الملك فهد، الأذكار من حصن المسلم بتصرف في العرض. هذا التطبيق تجربتنا الخاصة وليس نسخة من أي تطبيق آخر.</p>
   </div>
 </section>
 </main>
@@ -303,7 +321,7 @@ prayer:{name:"أذكار بعد الصلاة",items:[
 const KEY="awrad-state-v1", TOKEN_KEY="awrad-gh-token", GIST_KEY="awrad-gist-id";
 function defaultState(){return{version:1,updatedAt:0,page:1,surah:1,ayah:1,bookmark:0,bookmarks:[],
 khatma:{days:30,startedAt:today(),startPage:1,pagesRead:0,lastDate:"",streak:0},
-wird:{},tasbih:{word:"سبحان الله",count:0,total:0},settings:{fontSize:28}}}
+wird:{},tasbih:{word:"سبحان الله",count:0,total:0},settings:{fontSize:30,view:"text",theme:""}}}
 let S=defaultState();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
 let saveTimer=null,pushTimer=null;
@@ -326,7 +344,7 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block"
 /* ---------- الرئيسية والختمة ---------- */
 function renderHome(){
  const s=surahOfPage(S.page);
- $("continueLabel").textContent="صفحة "+ar(S.page)+" — سورة "+SURAHS[s-1];
+ $("continueLabel").textContent="سورة "+SURAHS[S.surah-1]+" — آية "+ar(S.ayah)+" — صفحة "+ar(S.page);
  $("continueSub").textContent="الجزء "+ar(juzOfPage(S.page))+" من ٣٠"+(S.bookmark?" • علامتك المرجعية عند صفحة "+ar(S.bookmark):" • لم تضع علامة مرجعية بعد");
  const k=S.khatma,pct=Math.min(100,Math.round(S.page/604*100));
  $("khatmaPct").textContent=ar(pct)+"٪";
@@ -355,30 +373,88 @@ $("khatmaReset").onclick=()=>{if(confirm("بدء ختمة جديدة من الص
 /* ---------- المصحف ---------- */
 const sel=$("surahSelect");
 SURAHS.forEach((n,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=ar(i+1)+". "+n;sel.appendChild(o)});
+const JUZ_PAGE=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+const juzSel=$("juzSelect");
+for(let j=1;j<=30;j++){const o=document.createElement("option");o.value=j;o.textContent="الجزء "+ar(j);juzSel.appendChild(o)}
+let textReq=0;
+function applyView(){
+ const text=S.settings.view!=="image";
+ $("textCard").style.display=text?"block":"none";
+ $("imageCard").style.display=text?"none":"block";
+ $("textMode").setAttribute("aria-pressed",text);$("imageMode").setAttribute("aria-pressed",!text);
+ $("reader").className="reader"+(S.settings.theme?" "+S.settings.theme:"");
+ $("paperTheme").value=S.settings.theme||"";
+}
+$("textMode").onclick=()=>{S.settings.view="text";save();applyView();loadPageText(S.page)};
+$("imageMode").onclick=()=>{S.settings.view="image";save();applyView();showPage(S.page,false)};
+$("paperTheme").onchange=e=>{S.settings.theme=e.target.value;save();applyView()};
+async function loadPageText(p){
+ const req=++textReq,box=$("ayahs");
+ box.textContent="جارٍ تحميل نص الصفحة "+ar(p)+"…";
+ try{
+  const r=await fetch("https://api.alquran.cloud/v1/page/"+p+"/quran-uthmani");
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json(),ayahs=j.data.ayahs;
+  if(req!==textReq)return;
+  box.innerHTML="";let lastSurah=0,lastJuz=0,lastQuarter=0;
+  ayahs.forEach(v=>{
+   const sn=v.surah.number;
+   if(v.juz!==lastJuz){lastJuz=v.juz;
+    const m=document.createElement("span");m.className="marker";m.textContent="۞ الجزء "+ar(v.juz)+" ۞";box.appendChild(m)}
+   if(v.hizbQuarter!==lastQuarter){lastQuarter=v.hizbQuarter;
+    const hizb=Math.ceil(v.hizbQuarter/4),rub=((v.hizbQuarter-1)%4)+1;
+    const m=document.createElement("span");m.className="marker";
+    m.textContent="الحزب "+ar(hizb)+(rub>1?" — الربع "+ar(rub):"");box.appendChild(m)}
+   if(sn!==lastSurah){lastSurah=sn;
+    const h=document.createElement("div");h.className="surahHead";
+    h.textContent="سورة "+SURAHS[sn-1];box.appendChild(h)}
+   const span=document.createElement("span");
+   span.className="ayah"+(sn===S.surah&&v.numberInSurah===S.ayah?" current":"");
+   span.textContent=v.text.replace(/^\uFEFF/,"")+" ";
+   const num=document.createElement("span");num.className="num";
+   num.textContent="﴿"+ar(v.numberInSurah)+"﴾"+(v.sajda?" ۩":"")+" ";
+   span.appendChild(num);span.title="تثبيت موضعي هنا";
+   span.onclick=()=>{S.surah=sn;S.ayah=v.numberInSurah;S.page=p;save();
+     box.querySelectorAll(".ayah").forEach(a=>a.classList.remove("current"));span.classList.add("current");
+     toast("ثُبّت موضعك عند سورة "+SURAHS[sn-1]+" آية "+ar(v.numberInSurah))};
+   box.appendChild(span)});
+  const first=ayahs[0],last=ayahs[ayahs.length-1];
+  $("readerRight").textContent="سورة "+SURAHS[first.surah.number-1]+(last.surah.number!==first.surah.number?" — "+SURAHS[last.surah.number-1]:"");
+  $("readerLeft").textContent="الجزء "+ar(first.juz)+" • صفحة "+ar(p);
+  const cur=box.querySelector(".ayah.current");
+  if(cur&&p===S.page)setTimeout(()=>cur.scrollIntoView({block:"center",behavior:"smooth"}),60);
+ }catch(e){if(req===textReq)box.textContent="تعذر تحميل نص الصفحة. تحقق من الاتصال ثم حاول مرة أخرى، أو بدّل إلى صورة المصحف؛ ما حُمّل من قبل يعمل دون اتصال."}
+}
 function showPage(p,record=true){
  p=Math.max(1,Math.min(604,p|0||1));
  if(record&&p!==S.page){const k=S.khatma,d=today();
    if(p>S.page)k.pagesRead+=(p-S.page);
    if(k.lastDate!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
      k.streak=(k.lastDate===y)?k.streak+1:1;k.lastDate=d}}
- S.page=p;S.surah=surahOfPage(p);
+ S.page=p;
+ if(record){S.surah=surahOfPage(p);S.ayah=1}
  const img=$("mushafImg");delete img.dataset.fallback;
  img.onload=()=>$("mushafStatus").textContent="";
  img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback="1";
    img.src="https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main/light/p"+p+".png"}
-  else $("mushafStatus").textContent="تعذر جلب صفحة المصحف. تحقق من الاتصال ثم حاول مرة أخرى، أو اقرأ نص السورة بالأسفل."};
- img.src="https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main/light/p"+p+".png";
- $("mushafLabel").textContent="صفحة "+ar(p)+" من ٦٠٤ — الجزء "+ar(juzOfPage(p))+" — سورة "+SURAHS[S.surah-1];
- sel.value=String(S.surah);$("pageInput").value=p;
- renderBookmarks();if(record)save();else renderHome();
+  else $("mushafStatus").textContent="تعذر جلب صفحة المصحف. تحقق من الاتصال ثم حاول مرة أخرى، أو اقرأ العرض النصي."};
+ if(S.settings.view==="image")
+  img.src="https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main/light/p"+p+".png";
+ $("mushafLabel").textContent="صفحة "+ar(p)+" من ٦٠٤ — الجزء "+ar(juzOfPage(p))+" — سورة "+SURAHS[surahOfPage(p)-1];
+ sel.value=String(surahOfPage(p));juzSel.value=String(juzOfPage(p));$("pageInput").value=p;
+ applyView();renderBookmarks();
+ if(S.settings.view!=="image")loadPageText(p);
+ if(record)save();else renderHome();
 }
-$("nextPage").onclick=()=>showPage(S.page+1);
-$("prevPage").onclick=()=>showPage(S.page-1);
+$("nextPage").onclick=$("nextPageText").onclick=()=>showPage(S.page+1);
+$("prevPage").onclick=$("prevPageText").onclick=()=>showPage(S.page-1);
 $("pageGo").onclick=()=>showPage(+$("pageInput").value||1);
-sel.onchange=()=>showPage(SURAH_PAGE[+sel.value-1]);
-$("setBookmark").onclick=()=>{S.bookmark=S.page;
+sel.onchange=()=>{S.surah=+sel.value;S.ayah=1;showPage(SURAH_PAGE[S.surah-1])};
+juzSel.onchange=()=>showPage(JUZ_PAGE[+juzSel.value-1]);
+const putBookmark=()=>{S.bookmark=S.page;
  if(!S.bookmarks.includes(S.page))S.bookmarks.push(S.page);
  S.bookmarks.sort((a,b)=>a-b);save();renderBookmarks();toast("وُضعت علامتك عند صفحة "+ar(S.page))};
+$("setBookmark").onclick=$("setBookmarkText").onclick=putBookmark;
 function renderBookmarks(){
  const box=$("bookmarksList");
  if(!S.bookmarks.length){box.innerHTML='<p class="small">لا علامات بعد. افتح صفحة واضغط «وضع علامة هنا».</p>';return}
@@ -391,24 +467,9 @@ function renderBookmarks(){
   del.onclick=()=>{S.bookmarks=S.bookmarks.filter(x=>x!==p);if(S.bookmark===p)S.bookmark=S.bookmarks[0]||0;save();renderBookmarks()};
   d.append(go,del);box.appendChild(d)});
 }
-$("fontPlus").onclick=()=>{S.settings.fontSize=Math.min(44,S.settings.fontSize+2);applyFont();save()};
-$("fontMinus").onclick=()=>{S.settings.fontSize=Math.max(18,S.settings.fontSize-2);applyFont();save()};
-function applyFont(){document.documentElement.style.setProperty("--ayahSize",S.settings.fontSize+"px")}
-$("loadText").onclick=async()=>{
- const s=S.surah,box=$("ayahs");box.textContent="جارٍ تحميل نص سورة "+SURAHS[s-1]+"…";
- try{const r=await fetch("https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number="+s);
-  if(!r.ok)throw new Error(r.status);const j=await r.json();
-  box.innerHTML="";
-  j.verses.forEach(v=>{const n=+v.verse_key.split(":")[1];
-   const span=document.createElement("span");span.className="ayah"+(s===S.surah&&n===S.ayah?" current":"");
-   span.innerHTML=v.text_uthmani+' <span class="num">﴿'+ar(n)+'﴾</span> ';
-   span.title="تثبيت موضعي هنا";
-   span.onclick=()=>{S.surah=s;S.ayah=n;S.page=SURAH_PAGE[s-1];save();
-     box.querySelectorAll(".ayah").forEach(a=>a.classList.remove("current"));span.classList.add("current");
-     toast("ثُبّت موضعك عند سورة "+SURAHS[s-1]+" آية "+ar(n))};
-   box.appendChild(span)});
- }catch(e){box.textContent="تعذر تحميل النص. تحقق من الاتصال ثم حاول مرة أخرى؛ ما حُمّل من قبل يعمل دون اتصال."}
-};
+$("fontPlus").onclick=()=>{S.settings.fontSize=Math.min(48,S.settings.fontSize+2);applyFont();save()};
+$("fontMinus").onclick=()=>{S.settings.fontSize=Math.max(20,S.settings.fontSize-2);applyFont();save()};
+function applyFont(){document.documentElement.style.setProperty("--ayahSize",(S.settings.fontSize||30)+"px")}
 
 /* ---------- الأذكار ---------- */
 let adhkarSet="morning";
@@ -495,7 +556,7 @@ function mergeState(remote){
  if(remote.tasbih&&S.tasbih)merged.tasbih.total=Math.max(remote.tasbih.total||0,S.tasbih.total||0);
  merged.updatedAt=Math.max(S.updatedAt||0,remote.updatedAt||0);
  S=merged;localStorage.setItem(KEY,JSON.stringify(S));
- applyFont();renderTasbih();renderHome();renderBookmarks();
+ applyFont();applyView();renderTasbih();renderHome();renderBookmarks();
  if($("tab-mushaf").classList.contains("active"))showPage(S.page,false);
 }
 async function pullSync(){
@@ -559,7 +620,7 @@ $("importBtn").onclick=async()=>{
  }catch(e){toast("تعذر الاستيراد: تأكد أن الحافظة تحمل نص تصدير من هذا التطبيق")}};
 
 /* ---------- بدء التشغيل ---------- */
-applyFont();renderTasbih();renderHome();syncUI();showPage(S.page,false);
+applyFont();applyView();renderTasbih();renderHome();syncUI();showPage(S.page,false);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(localStorage.getItem(TOKEN_KEY))fullSync();
 </script>

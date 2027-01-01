@@ -1,4 +1,4 @@
-const CACHE = "awrad-v1";
+const CACHE = "awrad-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
@@ -20,6 +20,7 @@ self.addEventListener("fetch", e => {
   if (url.hostname === "api.github.com") return;
 
   const runtime =
+    url.hostname === "api.alquran.cloud" ||
     url.hostname === "api.quran.com" ||
     url.hostname === "cdn.jsdelivr.net" ||
     url.hostname === "raw.githubusercontent.com";
