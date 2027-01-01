@@ -1,4 +1,4 @@
-const CACHE = "awrad-v2";
+const CACHE = "awrad-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {

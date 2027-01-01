@@ -7,6 +7,8 @@
 <meta name="description" content="مصحف وأذكار وأوراد يومية وتتبع ختمة، مع مزامنة موضع القراءة والعلامات والتقدم بين آيفون وأندرويد والويب.">
 <meta name="theme-color" content="#0b2e2a">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -70,13 +72,36 @@ ol,ul{line-height:2;padding-inline-start:22px}
 a{color:var(--gold2)}
 .toast{position:fixed;bottom:92px;inset-inline:14px;max-width:560px;margin:auto;background:#123f37;border:1px solid #d9b45b77;color:var(--ink);padding:12px 16px;border-radius:14px;text-align:center;z-index:30;display:none;box-shadow:0 12px 40px #000a}
 @media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>.card{margin:0}}
+
+/* إطار صفحة من رسمنا */
+.reader{position:relative;border:2px solid var(--paperLine);outline:1px solid var(--paperLine);outline-offset:-9px;padding:34px 26px}
+.reader::before,.reader::after{content:"۞ ❁ ۞ ❁ ۞";position:absolute;inset-inline:0;text-align:center;color:var(--paperLine);font-size:15px;letter-spacing:6px;pointer-events:none}
+.reader::before{top:7px}.reader::after{bottom:7px}
+.readerFoot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--paperLine);padding-top:8px;margin-top:14px;font-size:13px;font-weight:700}
+/* تجويد ملون بألواننا */
+.tj-h,.tj-s,.tj-l{color:#9a958a}.tj-n{color:#2f6fd0}.tj-p{color:#2456c8}.tj-m{color:#0b2f9e;font-weight:700}
+.tj-o{color:#17479e}.tj-q{color:#c0392b;font-weight:700}.tj-c{color:#b03a8c}.tj-f{color:#7d3c98}
+.tj-w{color:#3d8b37}.tj-i{color:#0e8aa8}.tj-a{color:#148f6d}.tj-u{color:#2e7d32}
+.tj-d,.tj-b{color:#8d8577}.tj-g{color:#d97b16;font-weight:700}
+.reader.night .tj-h,.reader.night .tj-s,.reader.night .tj-l{color:#8f8a7c}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;line-height:2}
+.legend b{font-size:16px}
+/* آخر قراءة */
+.ayah.lastRead{background:#7fd6a455;outline:2px solid #3d8b37}
+.lastTag{display:inline-block;background:#2e7d32;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin:0 4px;vertical-align:middle;font-family:system-ui,sans-serif}
+/* تعتيم الحفظ */
+.reader.dim .ayah{filter:blur(7px);opacity:.4;transition:filter .25s,opacity .25s}
+.reader.dim .ayah.revealed{filter:none;opacity:1}
+.reader.dim .ayah .num{filter:none}
+.fontAmiri .ayahs{font-family:"Amiri Quran","Traditional Arabic",serif}
+.fontNaskh .ayahs{font-family:"Traditional Arabic","Scheherazade New",serif}
 </style>
 </head>
 <body>
 <header><div class="head">
 <div class="logo">☪</div>
 <div><h1>أورادي</h1><div class="sub">قرآن وأذكار — موضعك يتبعك على كل أجهزتك</div></div>
-<div id="syncPill">المزامنة: محلية</div>
+<div id="syncPill">📱 محفوظ على الجهاز فقط</div>
 </div></header>
 
 <main>
@@ -141,14 +166,32 @@ a{color:var(--gold2)}
         <option value="">ورقي هادئ</option><option value="sepia">بني فاتح</option><option value="night">ليلي</option>
       </select>
     </div>
+    <div class="row" style="margin-top:8px">
+      <button class="secondary modeBtn fix" id="tajweedBtn" aria-pressed="false">🎨 التجويد الملون</button>
+      <button class="secondary modeBtn fix" id="dimBtn" aria-pressed="false">🌫️ تعتيم للحفظ</button>
+      <button class="secondary modeBtn fix" id="autoScrollBtn" aria-pressed="false">⏬ تمرير تلقائي</button>
+      <select id="scrollSpeed" aria-label="سرعة التمرير" style="max-width:120px">
+        <option value="0.35">تمرير بطيء</option><option value="0.7" selected>تمرير متوسط</option><option value="1.4">تمرير سريع</option>
+      </select>
+      <select id="fontSelect" aria-label="خط المصحف" style="max-width:150px">
+        <option value="">خط حفص الافتراضي</option><option value="fontAmiri">أميري قرآن</option><option value="fontNaskh">نسخ تقليدي</option>
+      </select>
+    </div>
+    <details id="tajweedLegend" style="margin-top:10px;display:none">
+      <summary>دليل ألوان التجويد</summary>
+      <div class="legend" id="legendBox"></div>
+      <p class="small">طبعة التجويد الملون من AlQuran Cloud بترميزها الموثق، والألوان اختيارنا. خط ورش لم يُضف لعدم توفر مصدر خط بترخيص إعادة استخدام واضح تحققنا منه؛ خط «أميري قرآن» برخصة OFL المفتوحة.</p>
+    </details>
     <p class="small" id="mushafLabel" style="text-align:center;margin:10px 0 0"></p>
+    <p class="small" id="readProgress" style="text-align:center;margin:4px 0 0"></p>
   </div>
   <div class="card" id="textCard">
     <div class="reader" id="reader">
       <div class="readerHead"><span id="readerRight"></span><span id="readerLeft"></span></div>
       <div class="ayahs" id="ayahs">جارٍ تحميل نص الصفحة…</div>
+      <div class="readerFoot"><span id="readerFootRight"></span><span id="readerFootLeft"></span></div>
     </div>
-    <p class="small">اضغط أي آية لتثبيت موضعك عندها بدقة، فيُحفظ ويُزامَن. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
+    <p class="small">موضعك يُتتبع تلقائياً أثناء التمرير: آخر آية ظاهرة ونسبة إكمال الصفحة تُحفظان وتُزامَنان دون ضغط، وعلامة «آخر قراءة» الخضراء تبين موضعك. والضغط على أي آية يثبّته يدوياً بدقة. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
     <div class="row">
       <button id="nextPageText">الصفحة التالية ◀</button>
       <button class="ghost fix" id="setBookmarkText">وضع علامة هنا</button>
@@ -246,7 +289,7 @@ a{color:var(--gold2)}
     <p class="small"><b>آيفون:</b> افتح الرابط في Safari، اضغط زر المشاركة، اختر «إضافة إلى الشاشة الرئيسية».<br>
     <b>أندرويد:</b> افتح الرابط في Chrome، اضغط قائمة النقاط الثلاث، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>
     بعد أول فتح يعمل التطبيق دون اتصال بما حُمّل من صفحات ونصوص، وتتم المزامنة عند عودة الاتصال.</p>
-    <p class="small">المصادر: نص القرآن بالرسم العثماني وبيانات الجزء والحزب من AlQuran Cloud، صفحات المصحف من مرآة عامة لصفحات مجمع الملك فهد، الأذكار من حصن المسلم بتصرف في العرض. هذا التطبيق تجربتنا الخاصة وليس نسخة من أي تطبيق آخر.</p>
+    <p class="small">المصادر: نص القرآن بالرسم العثماني وطبعة التجويد الملون وبيانات الجزء والحزب من AlQuran Cloud، خط أميري قرآن برخصة OFL، صفحات المصحف من مرآة عامة لصفحات مجمع الملك فهد، الأذكار من حصن المسلم بتصرف في العرض. هذا التطبيق تجربتنا الخاصة وليس نسخة من أي تطبيق آخر.</p>
   </div>
 </section>
 </main>
@@ -320,8 +363,8 @@ prayer:{name:"أذكار بعد الصلاة",items:[
 /* ---------- الحالة ---------- */
 const KEY="awrad-state-v1", TOKEN_KEY="awrad-gh-token", GIST_KEY="awrad-gist-id";
 function defaultState(){return{version:1,updatedAt:0,page:1,surah:1,ayah:1,bookmark:0,bookmarks:[],
-khatma:{days:30,startedAt:today(),startPage:1,pagesRead:0,lastDate:"",streak:0},
-wird:{},tasbih:{word:"سبحان الله",count:0,total:0},settings:{fontSize:30,view:"text",theme:""}}}
+lastRead:null,khatma:{days:30,startedAt:today(),startPage:1,pagesRead:0,lastDate:"",streak:0},
+wird:{},tasbih:{word:"سبحان الله",count:0,total:0},settings:{fontSize:30,view:"text",theme:"",tajweed:false,dim:false,font:"",scrollSpeed:0.7}}}
 let S=defaultState();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
 let saveTimer=null,pushTimer=null;
@@ -383,16 +426,32 @@ function applyView(){
  $("imageCard").style.display=text?"none":"block";
  $("textMode").setAttribute("aria-pressed",text);$("imageMode").setAttribute("aria-pressed",!text);
  $("reader").className="reader"+(S.settings.theme?" "+S.settings.theme:"");
- $("paperTheme").value=S.settings.theme||"";
+ $("paperTheme").value=S.settings.theme||"";applyReaderPrefs();
 }
 $("textMode").onclick=()=>{S.settings.view="text";save();applyView();loadPageText(S.page)};
 $("imageMode").onclick=()=>{S.settings.view="image";save();applyView();showPage(S.page,false)};
 $("paperTheme").onchange=e=>{S.settings.theme=e.target.value;save();applyView()};
+
+const TAJWEED={h:["همزة الوصل","#9a958a"],s:["حرف لا يُنطق","#9a958a"],l:["لام شمسية","#9a958a"],
+n:["مد طبيعي","#2f6fd0"],p:["مد جائز","#2456c8"],m:["مد لازم","#0b2f9e"],o:["مد واجب","#17479e"],
+q:["قلقلة","#c0392b"],c:["إخفاء شفوي","#b03a8c"],f:["إخفاء","#7d3c98"],w:["إدغام شفوي","#3d8b37"],
+i:["إقلاب","#0e8aa8"],a:["إدغام بغنة","#148f6d"],u:["إدغام بلا غنة","#2e7d32"],
+d:["إدغام متجانسين","#8d8577"],b:["إدغام متقاربين","#8d8577"],g:["غنة","#d97b16"]};
+function appendTajweed(parent,text){
+ const re=/\[([a-z])(?::\d+)?\[([^\]]*)\]/g;let last=0,m;
+ while((m=re.exec(text))){if(m.index>last)parent.appendChild(document.createTextNode(text.slice(last,m.index)));
+  const sp=document.createElement("span");sp.className="tj-"+m[1];
+  sp.title=(TAJWEED[m[1]]||["تجويد"])[0];sp.textContent=m[2];parent.appendChild(sp);
+  last=m.index+m[0].length}
+ if(last<text.length)parent.appendChild(document.createTextNode(text.slice(last)));
+}
+$("legendBox").innerHTML=Object.values(TAJWEED).map(v=>'<span><b style="color:'+v[1]+'">●</b> '+v[0]+'</span>').join("");
 async function loadPageText(p){
  const req=++textReq,box=$("ayahs");
  box.textContent="جارٍ تحميل نص الصفحة "+ar(p)+"…";
  try{
-  const r=await fetch("https://api.alquran.cloud/v1/page/"+p+"/quran-uthmani");
+  const edition=S.settings.tajweed?"quran-tajweed":"quran-uthmani";
+  const r=await fetch("https://api.alquran.cloud/v1/page/"+p+"/"+edition);
   if(!r.ok)throw new Error(r.status);
   const j=await r.json(),ayahs=j.data.ayahs;
   if(req!==textReq)return;
@@ -409,22 +468,90 @@ async function loadPageText(p){
     const h=document.createElement("div");h.className="surahHead";
     h.textContent="سورة "+SURAHS[sn-1];box.appendChild(h)}
    const span=document.createElement("span");
-   span.className="ayah"+(sn===S.surah&&v.numberInSurah===S.ayah?" current":"");
-   span.textContent=v.text.replace(/^\uFEFF/,"")+" ";
+   const isLast=S.lastRead&&S.lastRead.page===p&&S.lastRead.surah===sn&&S.lastRead.ayah===v.numberInSurah;
+   span.className="ayah"+(sn===S.surah&&v.numberInSurah===S.ayah?" current":"")+(isLast?" lastRead":"");
+   span.dataset.surah=sn;span.dataset.ayah=v.numberInSurah;span.dataset.page=p;
+   span.dataset.idx=box.querySelectorAll(".ayah").length;span.dataset.total=ayahs.length;
+   const clean=v.text.replace(/^\uFEFF/,"");
+   if(S.settings.tajweed)appendTajweed(span,clean);else span.textContent=clean;
+   span.appendChild(document.createTextNode(" "));
    const num=document.createElement("span");num.className="num";
    num.textContent="﴿"+ar(v.numberInSurah)+"﴾"+(v.sajda?" ۩":"")+" ";
-   span.appendChild(num);span.title="تثبيت موضعي هنا";
-   span.onclick=()=>{S.surah=sn;S.ayah=v.numberInSurah;S.page=p;save();
+   span.appendChild(num);
+   if(isLast){const tag=document.createElement("span");tag.className="lastTag";tag.textContent="آخر قراءة";span.appendChild(tag)}
+   span.title="تثبيت موضعي هنا";
+   span.onclick=()=>{span.classList.add("revealed");S.surah=sn;S.ayah=v.numberInSurah;S.page=p;setLastRead(p,sn,v.numberInSurah,span);save();
      box.querySelectorAll(".ayah").forEach(a=>a.classList.remove("current"));span.classList.add("current");
      toast("ثُبّت موضعك عند سورة "+SURAHS[sn-1]+" آية "+ar(v.numberInSurah))};
    box.appendChild(span)});
   const first=ayahs[0],last=ayahs[ayahs.length-1];
   $("readerRight").textContent="سورة "+SURAHS[first.surah.number-1]+(last.surah.number!==first.surah.number?" — "+SURAHS[last.surah.number-1]:"");
   $("readerLeft").textContent="الجزء "+ar(first.juz)+" • صفحة "+ar(p);
+  $("readerFootRight").textContent=$("readerRight").textContent;
+  $("readerFootLeft").textContent="صفحة "+ar(p)+" من ٦٠٤";
+  observeAyahs(box,p);
   const cur=box.querySelector(".ayah.current");
   if(cur&&p===S.page)setTimeout(()=>cur.scrollIntoView({block:"center",behavior:"smooth"}),60);
  }catch(e){if(req===textReq)box.textContent="تعذر تحميل نص الصفحة. تحقق من الاتصال ثم حاول مرة أخرى، أو بدّل إلى صورة المصحف؛ ما حُمّل من قبل يعمل دون اتصال."}
 }
+
+/* ---------- تتبع القراءة التلقائي والتمرير والتعتيم ---------- */
+let ayahObserver=null,lastReadTimer=null;
+function setLastRead(page,surah,ayah,span){
+ const total=span?+span.dataset.total:0,idx=span?+span.dataset.idx:0;
+ const pct=total?Math.round((idx+1)/total*100):0;
+ S.lastRead={page,surah,ayah,pct,at:Date.now()};
+ $("readProgress").textContent="آخر قراءة: سورة "+SURAHS[surah-1]+" آية "+ar(ayah)+" — أكملت "+ar(pct)+"٪ من صفحة "+ar(page)+". تُحفظ وتُزامَن تلقائياً.";
+}
+function observeAyahs(box,page){
+ if(ayahObserver)ayahObserver.disconnect();
+ if(!("IntersectionObserver" in window))return;
+ ayahObserver=new IntersectionObserver(entries=>{
+  if(!$("tab-mushaf").classList.contains("active"))return;
+  let best=null;
+  entries.forEach(e=>{if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e});
+  if(!best)return;
+  const el=best.target,sn=+el.dataset.surah,ay=+el.dataset.ayah;
+  if(S.lastRead&&S.lastRead.page===page&&S.lastRead.surah===sn&&S.lastRead.ayah===ay)return;
+  S.surah=sn;S.ayah=ay;S.page=page;setLastRead(page,sn,ay,el);
+  box.querySelectorAll(".ayah.lastRead").forEach(a=>{a.classList.remove("lastRead");
+    const t=a.querySelector(".lastTag");if(t)t.remove()});
+  el.classList.add("lastRead");
+  const tag=document.createElement("span");tag.className="lastTag";tag.textContent="آخر قراءة";el.appendChild(tag);
+  clearTimeout(lastReadTimer);lastReadTimer=setTimeout(()=>save(),900);
+ },{threshold:[0.5]});
+ box.querySelectorAll(".ayah").forEach(a=>ayahObserver.observe(a));
+}
+function applyReaderPrefs(){
+ $("reader").classList.toggle("dim",!!S.settings.dim);
+ $("reader").classList.remove("fontAmiri","fontNaskh");
+ if(S.settings.font)$("reader").classList.add(S.settings.font);
+ $("tajweedBtn").setAttribute("aria-pressed",!!S.settings.tajweed);
+ $("dimBtn").setAttribute("aria-pressed",!!S.settings.dim);
+ $("tajweedLegend").style.display=S.settings.tajweed?"block":"none";
+ $("fontSelect").value=S.settings.font||"";
+ $("scrollSpeed").value=String(S.settings.scrollSpeed||0.7);
+}
+$("tajweedBtn").onclick=()=>{S.settings.tajweed=!S.settings.tajweed;save();applyReaderPrefs();loadPageText(S.page);
+ toast(S.settings.tajweed?"فُعّل التجويد الملون":"أُوقف التجويد الملون")};
+$("dimBtn").onclick=()=>{S.settings.dim=!S.settings.dim;save();applyReaderPrefs();
+ toast(S.settings.dim?"وضع التعتيم للحفظ: اضغط الآية لإظهارها":"أُوقف التعتيم")};
+$("fontSelect").onchange=e=>{S.settings.font=e.target.value;save();applyReaderPrefs()};
+$("scrollSpeed").onchange=e=>{S.settings.scrollSpeed=+e.target.value;save()};
+let autoScrollOn=false,autoScrollRaf=null,lastScrollT=0;
+function stopAutoScroll(){autoScrollOn=false;cancelAnimationFrame(autoScrollRaf);
+ $("autoScrollBtn").setAttribute("aria-pressed","false");$("autoScrollBtn").textContent="⏬ تمرير تلقائي"}
+$("autoScrollBtn").onclick=()=>{
+ if(autoScrollOn){stopAutoScroll();return}
+ autoScrollOn=true;$("autoScrollBtn").setAttribute("aria-pressed","true");
+ $("autoScrollBtn").textContent="⏸️ إيقاف التمرير";lastScrollT=performance.now();
+ const step=t=>{if(!autoScrollOn)return;
+  const dt=Math.min(50,t-lastScrollT);lastScrollT=t;
+  window.scrollBy(0,(S.settings.scrollSpeed||0.7)*dt/16);
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){stopAutoScroll();toast("وصلت إلى نهاية الصفحة");return}
+  autoScrollRaf=requestAnimationFrame(step)};
+ autoScrollRaf=requestAnimationFrame(step)};
+["touchstart","wheel"].forEach(ev=>window.addEventListener(ev,()=>{if(autoScrollOn)stopAutoScroll()},{passive:true}));
 function showPage(p,record=true){
  p=Math.max(1,Math.min(604,p|0||1));
  if(record&&p!==S.page){const k=S.khatma,d=today();
@@ -515,7 +642,7 @@ function syncUI(){
  $("syncStatus").textContent=connected?
   ("هذا الجهاز مربوط بالمزامنة. "+(lastSyncMsg||"اضغط «مزامنة الآن» أو تابع القراءة وستتم المزامنة تلقائياً.")):
   "هذا الجهاز غير مربوط بعد؛ تقدمك محفوظ عليه فقط حتى تربطه.";
- if(!connected)setPill("المزامنة: محلية","warn");
+ if(!connected)setPill("📱 محفوظ على الجهاز فقط","warn");
  renderHome();
 }
 async function gh(path,opts={}){
@@ -567,8 +694,8 @@ async function pullSync(){
    let content=f.content;
    if(f.truncated){const r=await fetch(f.raw_url);content=await r.text()}
    mergeState(JSON.parse(content))}
-  lastSyncMsg="آخر مزامنة ناجحة: "+new Date().toLocaleTimeString("ar-EG")+".";
-  setPill("المزامنة: محدّثة ✓","ok");
+  lastSyncMsg="محفوظ سحابياً ✓ آخر مزامنة: "+new Date().toLocaleTimeString("ar-EG")+".";
+  setPill("☁ محفوظ سحابياً ✓","ok");
  }catch(e){lastSyncMsg="تعذر الجلب من GitHub ("+e.message+"). تقدمك محفوظ على الجهاز وستتم المحاولة عند عودة الاتصال.";
   setPill(navigator.onLine?"المزامنة: تعذرت":"المزامنة: دون اتصال","bad")}
  syncing=false;syncUI();
@@ -583,8 +710,8 @@ async function pushSync(){
   if(gist)await gh("/gists/"+gist.id,{method:"PATCH",body});
   else{const created=await gh("/gists",{method:"POST",body});
    localStorage.setItem(GIST_KEY,created.id)}
-  lastSyncMsg="آخر مزامنة ناجحة: "+new Date().toLocaleTimeString("ar-EG")+".";
-  setPill("المزامنة: محدّثة ✓","ok");
+  lastSyncMsg="محفوظ سحابياً ✓ آخر مزامنة: "+new Date().toLocaleTimeString("ar-EG")+".";
+  setPill("☁ محفوظ سحابياً ✓","ok");
  }catch(e){lastSyncMsg="تعذر الحفظ في GitHub ("+e.message+"). تقدمك محفوظ على الجهاز وستتم المحاولة عند عودة الاتصال.";
   setPill("المزامنة: تعذرت","bad")}
  syncing=false;syncUI();
