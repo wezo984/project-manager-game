@@ -50,11 +50,11 @@ nav button.active{background:#d9b45b22;color:var(--gold2)}
 .reader{--paper:#f7efdb;--paperInk:#2b2113;--paperLine:#c9a959;background:linear-gradient(180deg,#fffaf0,var(--paper));color:var(--paperInk);border:1px solid #d9c48f;border-radius:14px;padding:22px 18px;box-shadow:inset 0 0 0 4px #fff8,0 8px 24px #0005}
 .reader.sepia{--paper:#ecd9ae;--paperInk:#3a2a12}.reader.night{--paper:#17251f;--paperInk:#f1e6c8;--paperLine:#8a713a;background:linear-gradient(180deg,#1d3028,var(--paper))}
 .readerHead{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--paperLine);padding-bottom:8px;margin-bottom:14px;font-size:13px;font-weight:700}
-.surahHead{text-align:center;font-family:"Traditional Arabic","Amiri Quran",serif;font-size:1.25em;font-weight:700;margin:18px 0 10px;padding:7px;border:1px solid var(--paperLine);border-radius:999px;background:#d9b45b22}
+.surahHead{text-align:center;font-family:"Traditional Arabic","Amiri Quran",serif;font-size:clamp(20px,1.05em,40px);font-weight:700;margin:14px 0 8px;padding:5px 10px;border:1px solid var(--paperLine);border-radius:999px;background:#d9b45b22}
 .marker{display:block;text-align:center;font-size:13px;font-weight:700;color:#8a6420;margin:14px 0 4px}.reader.night .marker{color:var(--gold2)}
-.ayahs{font-family:"Traditional Arabic","Amiri Quran","Scheherazade New",serif;font-size:var(--ayahSize,30px);line-height:2.25;text-align:justify}
-.ayah{cursor:pointer;border-radius:8px;padding:2px 3px}
-.ayah:hover{background:#d9b45b2b}.ayah.current{background:#d9b45b55;outline:1px solid #b08c35}
+.ayahs{font-family:"Traditional Arabic","Amiri Quran","Scheherazade New",serif;font-size:var(--ayahSize,30px);line-height:2.05;text-align:right}
+.ayah{cursor:pointer;padding:0;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ayah:hover{background:#d9b45b1f}.ayah.current{background:#d9b45b26;text-decoration:underline;text-decoration-color:#b08c35;text-decoration-thickness:.09em;text-underline-offset:.22em}
 .ayah .num{color:#9a6b16;font-size:.58em;vertical-align:middle;white-space:nowrap}.reader.night .ayah .num{color:var(--gold2)}
 .modeBtn[aria-pressed="true"]{outline:2px solid var(--gold)}
 .dhikr{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;background:#00000022}
@@ -74,7 +74,7 @@ a{color:var(--gold2)}
 @media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>.card{margin:0}}
 
 /* إطار صفحة من رسمنا */
-.reader{position:relative;border:2px solid var(--paperLine);outline:1px solid var(--paperLine);outline-offset:-9px;padding:34px 26px}
+.reader{position:relative;border:2px solid var(--paperLine);outline:1px solid var(--paperLine);outline-offset:-7px;padding:30px clamp(12px,4vw,26px)}
 .reader::before,.reader::after{content:"۞ ❁ ۞ ❁ ۞";position:absolute;inset-inline:0;text-align:center;color:var(--paperLine);font-size:15px;letter-spacing:6px;pointer-events:none}
 .reader::before{top:7px}.reader::after{bottom:7px}
 .readerFoot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--paperLine);padding-top:8px;margin-top:14px;font-size:13px;font-weight:700}
@@ -87,7 +87,8 @@ a{color:var(--gold2)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;line-height:2}
 .legend b{font-size:16px}
 /* آخر قراءة */
-.ayah.lastRead{background:#7fd6a455;outline:2px solid #3d8b37}
+.ayah.lastRead{background:#3d8b371f;text-decoration:underline;text-decoration-color:#3d8b37;text-decoration-thickness:.09em;text-underline-offset:.22em}
+.ayah.current.lastRead{background:#3d8b3726}
 .lastTag{display:inline-block;background:#2e7d32;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin:0 4px;vertical-align:middle;font-family:system-ui,sans-serif}
 /* تعتيم الحفظ */
 .reader.dim .ayah{filter:blur(7px);opacity:.4;transition:filter .25s,opacity .25s}
@@ -106,9 +107,12 @@ body.readingFs.fsImage #tab-mushaf>#imageCard{display:block}
 body.readingFs #textCard,body.readingFs #imageCard{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 body.readingFs #textCard>p,body.readingFs #textCard>.row,
 body.readingFs #imageCard>p,body.readingFs #imageCard>.row{display:none}
-body.readingFs .reader{min-height:100dvh;border:0;border-radius:0;box-shadow:none;
- padding:calc(32px + env(safe-area-inset-top)) clamp(18px,5vw,56px) calc(110px + env(safe-area-inset-bottom))}
-body.readingFs .readerHead,body.readingFs .ayahs,body.readingFs .readerFoot{max-width:980px;margin-inline:auto}
+body.readingFs{overflow-x:hidden}
+body.readingFs .reader{width:100vw;min-height:100dvh;border:0;border-radius:0;outline:none;
+ box-shadow:inset 0 0 0 1px var(--paperLine),inset 0 0 0 5px transparent,inset 0 0 0 6px var(--paperLine);
+ padding:calc(26px + env(safe-area-inset-top)) 12px calc(104px + env(safe-area-inset-bottom))}
+body.readingFs .reader::before{top:5px}body.readingFs .reader::after{display:none}
+body.readingFs .readerHead,body.readingFs .ayahs,body.readingFs .readerFoot{max-width:1100px;margin-inline:auto}
 body.readingFs .readerHead{margin-bottom:14px}
 body.readingFs .readerFoot{margin-top:14px}
 body.readingFs #imageCard{min-height:100dvh;background:#fff}
@@ -120,6 +124,7 @@ body.readingFs .mushafWrap img{display:block;width:100%;max-width:none;height:10
 body.readingFs #fsControls{display:block}
 body.readingFs.fsControlsOn #fsControls{opacity:1;transform:none;pointer-events:auto}
 #fsControls .fsRow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#fsHint{font-size:12px;color:var(--muted);text-align:center;line-height:1.7;margin-top:6px}
 #fsControls .fsRow+.fsRow{margin-top:6px}
 #fsControls button{padding:9px 12px;border-radius:12px;min-width:44px}
 #fsControls button[aria-pressed="true"]{outline:2px solid var(--gold)}
@@ -230,7 +235,7 @@ body.readingFs .toast{bottom:calc(118px + env(safe-area-inset-bottom))}
       <div class="ayahs" id="ayahs">جارٍ تحميل نص الصفحة…</div>
       <div class="readerFoot"><span id="readerFootRight"></span><span id="readerFootLeft"></span></div>
     </div>
-    <p class="small">لقراءة أسهل اضغط «قراءة بملء الشاشة»: تختفي واجهة التطبيق وتملأ الصفحة الشاشة، ولمس الشاشة يُظهر أزراراً عائمة صغيرة للخط والتنقل والخروج ثم تختفي وحدها. وموضعك يُتتبع تلقائياً أثناء التمرير: آخر آية ظاهرة ونسبة إكمال الصفحة تُحفظان وتُزامَنان دون ضغط، وعلامة «آخر قراءة» الخضراء تبين موضعك. والضغط على أي آية يثبّته يدوياً بدقة. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
+    <p class="small">عند فتح المصحف تدخل القراءة بملء الشاشة تلقائياً: تختفي واجهة التطبيق وتملأ الصفحة الشاشة من الحافة إلى الحافة، ولمس الشاشة يُظهر أزراراً عائمة صغيرة للخط والتنقل والخروج ثم تختفي وحدها. وعلى آيفون داخل Safari يبقى شريط المتصفح ظاهراً؛ «إضافة إلى الشاشة الرئيسية» تلغيه. وموضعك يُتتبع تلقائياً أثناء التمرير: آخر آية ظاهرة ونسبة إكمال الصفحة تُحفظان وتُزامَنان دون ضغط، وعلامة «آخر قراءة» الخضراء تبين موضعك. والضغط على أي آية يثبّته يدوياً بدقة. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
     <div class="row">
       <button id="nextPageText">الصفحة التالية ◀</button>
       <button class="ghost fix" id="setBookmarkText">وضع علامة هنا</button>
@@ -325,7 +330,7 @@ body.readingFs .toast{bottom:calc(118px + env(safe-area-inset-bottom))}
   </div>
   <div class="card">
     <h2>تثبيت التطبيق على هاتفك</h2>
-    <p class="small"><b>آيفون:</b> افتح الرابط في Safari، اضغط زر المشاركة، اختر «إضافة إلى الشاشة الرئيسية».<br>
+    <p class="small"><b>آيفون:</b> افتح الرابط في Safari، اضغط زر المشاركة، اختر «إضافة إلى الشاشة الرئيسية»؛ عندها يفتح التطبيق من أيقونته بلا شريط متصفح، أما داخل Safari فيبقى شريط Safari ظاهراً ولا يستطيع أي موقع إخفاءه.<br>
     <b>أندرويد:</b> افتح الرابط في Chrome، اضغط قائمة النقاط الثلاث، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>
     بعد أول فتح يعمل التطبيق دون اتصال بما حُمّل من صفحات ونصوص، وتتم المزامنة عند عودة الاتصال.</p>
     <p class="small">المصادر: نص القرآن بالرسم العثماني وطبعة التجويد الملون وبيانات الجزء والحزب من AlQuran Cloud، خط أميري قرآن برخصة OFL، صفحات المصحف من مرآة عامة لصفحات مجمع الملك فهد، الأذكار من حصن المسلم بتصرف في العرض. هذا التطبيق تجربتنا الخاصة وليس نسخة من أي تطبيق آخر.</p>
@@ -348,6 +353,7 @@ body.readingFs .toast{bottom:calc(118px + env(safe-area-inset-bottom))}
     <button class="secondary fix" id="fsAutoScroll" aria-pressed="false">⏬ التمرير</button>
     <button class="ghost fix" id="fsExit">✕ خروج</button>
   </div>
+  <div id="fsHint">المس الشاشة لإظهار أزرار التحكم أو إخفائها.</div>
 </div>
 
 <nav><div class="tabs">
@@ -430,11 +436,15 @@ function wirdToday(){const d=today();if(!S.wird[d])S.wird[d]={morning:{},evening
  const keys=Object.keys(S.wird).sort();while(keys.length>60){delete S.wird[keys.shift()]}return S.wird[d]}
 
 /* ---------- التنقل ---------- */
-function goto(tab){if(tab!=="mushaf"&&document.body.classList.contains("readingFs"))exitReading();
+let readingOptOut=false;
+function goto(tab){if(tab!=="mushaf"){readingOptOut=false;
+  if(document.body.classList.contains("readingFs"))exitReading()}
  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
  $("tab-"+tab).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- window.scrollTo({top:0});if(tab==="mushaf")showPage(S.page,false);if(tab==="adhkar")renderAdhkar()}
+ window.scrollTo({top:0});
+ if(tab==="mushaf"){showPage(S.page,false);if(!readingOptOut)enterReading()}
+ if(tab==="adhkar")renderAdhkar()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>goto(b.dataset.tab));
 document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>goto(b.dataset.goto));
 let toastTimer=null;
@@ -536,7 +546,6 @@ async function loadPageText(p){
    const num=document.createElement("span");num.className="num";
    num.textContent="﴿"+ar(v.numberInSurah)+"﴾"+(v.sajda?" ۩":"")+" ";
    span.appendChild(num);
-   if(isLast){const tag=document.createElement("span");tag.className="lastTag";tag.textContent="آخر قراءة";span.appendChild(tag)}
    span.title="تثبيت موضعي هنا";
    span.onclick=()=>{span.classList.add("revealed");S.surah=sn;S.ayah=v.numberInSurah;S.page=p;setLastRead(p,sn,v.numberInSurah,span);save();
      box.querySelectorAll(".ayah").forEach(a=>a.classList.remove("current"));span.classList.add("current");
@@ -572,10 +581,8 @@ function observeAyahs(box,page){
   const el=best.target,sn=+el.dataset.surah,ay=+el.dataset.ayah;
   if(S.lastRead&&S.lastRead.page===page&&S.lastRead.surah===sn&&S.lastRead.ayah===ay)return;
   S.surah=sn;S.ayah=ay;S.page=page;setLastRead(page,sn,ay,el);
-  box.querySelectorAll(".ayah.lastRead").forEach(a=>{a.classList.remove("lastRead");
-    const t=a.querySelector(".lastTag");if(t)t.remove()});
+  box.querySelectorAll(".ayah.lastRead").forEach(a=>a.classList.remove("lastRead"));
   el.classList.add("lastRead");
-  const tag=document.createElement("span");tag.className="lastTag";tag.textContent="آخر قراءة";el.appendChild(tag);
   clearTimeout(lastReadTimer);lastReadTimer=setTimeout(()=>save(),900);
  },{threshold:[0.5]});
  box.querySelectorAll(".ayah").forEach(a=>ayahObserver.observe(a));
@@ -697,10 +704,11 @@ function showFsControls(){
 function hideFsControls(){
  clearTimeout(fsControlsTimer);document.body.classList.remove("fsControlsOn")}
 async function enterReading(){
- goto("mushaf");applyView();applyFont();
+ readingOptOut=false;
+ if(!$("tab-mushaf").classList.contains("active")){goto("mushaf");return}
+ applyView();applyFont();updateFsHint();
  document.body.classList.add("readingFs");
  window.scrollTo({top:0});showFsControls();
- toast("وضع القراءة بملء الشاشة: المس الشاشة لإظهار أزرار التحكم أو إخفائها");
  /* ملء شاشة أصلي حيث يدعمه المتصفح (أندرويد وسطح المكتب)،
     وعلى آيفون يكفي إخفاء الواجهة فتملأ الصفحة الشاشة داخل Safari أو التطبيق المثبت */
  try{
@@ -715,15 +723,20 @@ function exitReading(){
  clearTimeout(fsControlsTimer);
  if(document.fullscreenElement&&document.exitFullscreen)
   document.exitFullscreen().catch(()=>{});
- nativeFs=false;
- setTimeout(()=>$(S.settings.view==="image"?"imageCard":"textCard").scrollIntoView({block:"start"}),60)}
+ nativeFs=false;window.scrollTo({top:0})}
+function updateFsHint(){
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+ const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ $("fsHint").textContent=(ios&&!standalone)?
+  "المس الشاشة لإظهار التحكم أو إخفائه. شريط Safari لا يختفي داخل المتصفح؛ «إضافة إلى الشاشة الرئيسية» تلغيه.":
+  "المس الشاشة لإظهار أزرار التحكم أو إخفائها."}
 $("fsBtn").onclick=enterReading;
-$("fsExit").onclick=exitReading;
+$("fsExit").onclick=()=>{readingOptOut=true;exitReading()};
 $("fsNext").onclick=()=>{showPage(S.page+1);window.scrollTo({top:0});showFsControls()};
 $("fsPrev").onclick=()=>{showPage(S.page-1);window.scrollTo({top:0});showFsControls()};
 document.addEventListener("fullscreenchange",()=>{
  if(!document.fullscreenElement&&nativeFs&&document.body.classList.contains("readingFs")){
-  nativeFs=false;exitReading()}});
+  nativeFs=false;readingOptOut=true;exitReading()}});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&document.body.classList.contains("readingFs")&&!document.fullscreenElement)
   exitReading()});
