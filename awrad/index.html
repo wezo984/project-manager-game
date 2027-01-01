@@ -95,6 +95,39 @@ a{color:var(--gold2)}
 .reader.dim .ayah .num{filter:none}
 .fontAmiri .ayahs{font-family:"Amiri Quran","Traditional Arabic",serif}
 .fontNaskh .ayahs{font-family:"Traditional Arabic","Scheherazade New",serif}
+/* قراءة بملء الشاشة */
+#fsControls{display:none}
+body.readingFs{background:#f7efdb}
+body.readingFs header,body.readingFs nav{display:none}
+body.readingFs main{max-width:none;margin:0;padding:0}
+body.readingFs #tab-mushaf>.card{display:none}
+body.readingFs.fsText #tab-mushaf>#textCard{display:block}
+body.readingFs.fsImage #tab-mushaf>#imageCard{display:block}
+body.readingFs #textCard,body.readingFs #imageCard{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+body.readingFs #textCard>p,body.readingFs #textCard>.row,
+body.readingFs #imageCard>p,body.readingFs #imageCard>.row{display:none}
+body.readingFs .reader{min-height:100dvh;border:0;border-radius:0;box-shadow:none;
+ padding:calc(32px + env(safe-area-inset-top)) clamp(18px,5vw,56px) calc(110px + env(safe-area-inset-bottom))}
+body.readingFs .readerHead,body.readingFs .ayahs,body.readingFs .readerFoot{max-width:980px;margin-inline:auto}
+body.readingFs .readerHead{margin-bottom:14px}
+body.readingFs .readerFoot{margin-top:14px}
+body.readingFs #imageCard{min-height:100dvh;background:#fff}
+body.readingFs .mushafWrap img{display:block;width:100%;max-width:none;height:100dvh;object-fit:contain;border-radius:0;box-shadow:none}
+#fsControls{position:fixed;z-index:60;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+ max-width:780px;margin:auto;background:#071f1cd9;backdrop-filter:blur(12px);
+ border:1px solid #d9b45b66;border-radius:18px;padding:8px;box-shadow:0 12px 40px #000a;
+ opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .25s}
+body.readingFs #fsControls{display:block}
+body.readingFs.fsControlsOn #fsControls{opacity:1;transform:none;pointer-events:auto}
+#fsControls .fsRow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#fsControls .fsRow+.fsRow{margin-top:6px}
+#fsControls button{padding:9px 12px;border-radius:12px;min-width:44px}
+#fsControls button[aria-pressed="true"]{outline:2px solid var(--gold)}
+#fsFontLabel{min-width:74px;text-align:center;font-weight:700;color:var(--gold2);white-space:nowrap}
+#fsFontRange{flex:1;min-width:110px;width:auto;accent-color:var(--gold);padding:0;border:0;background:transparent}
+#fontRange{accent-color:var(--gold);padding:0;border:0;background:transparent}
+#fontSizeLabel{min-width:74px;text-align:center;font-weight:700;color:var(--gold2);white-space:nowrap}
+body.readingFs .toast{bottom:calc(118px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -160,11 +193,17 @@ a{color:var(--gold2)}
     <div class="row" style="margin-top:8px">
       <button class="secondary modeBtn" id="textMode" aria-pressed="true">📜 عرض نصي</button>
       <button class="secondary modeBtn" id="imageMode" aria-pressed="false">🖼️ صورة المصحف</button>
-      <button class="ghost fix" id="fontMinus">أ−</button>
-      <button class="ghost fix" id="fontPlus">أ+</button>
+      <button class="fix" id="fsBtn">⛶ قراءة بملء الشاشة</button>
+      <button class="ghost fix" id="fontMinus" aria-label="تصغير الخط">أ−</button>
+      <button class="ghost fix" id="fontPlus" aria-label="تكبير الخط">أ+</button>
       <select id="paperTheme" aria-label="خلفية القراءة" style="max-width:140px">
         <option value="">ورقي هادئ</option><option value="sepia">بني فاتح</option><option value="night">ليلي</option>
       </select>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="small fix">حجم الخط</span>
+      <input id="fontRange" type="range" min="16" max="80" step="2" aria-label="حجم خط المصحف">
+      <span id="fontSizeLabel" class="fix"></span>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="secondary modeBtn fix" id="tajweedBtn" aria-pressed="false">🎨 التجويد الملون</button>
@@ -191,7 +230,7 @@ a{color:var(--gold2)}
       <div class="ayahs" id="ayahs">جارٍ تحميل نص الصفحة…</div>
       <div class="readerFoot"><span id="readerFootRight"></span><span id="readerFootLeft"></span></div>
     </div>
-    <p class="small">موضعك يُتتبع تلقائياً أثناء التمرير: آخر آية ظاهرة ونسبة إكمال الصفحة تُحفظان وتُزامَنان دون ضغط، وعلامة «آخر قراءة» الخضراء تبين موضعك. والضغط على أي آية يثبّته يدوياً بدقة. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
+    <p class="small">لقراءة أسهل اضغط «قراءة بملء الشاشة»: تختفي واجهة التطبيق وتملأ الصفحة الشاشة، ولمس الشاشة يُظهر أزراراً عائمة صغيرة للخط والتنقل والخروج ثم تختفي وحدها. وموضعك يُتتبع تلقائياً أثناء التمرير: آخر آية ظاهرة ونسبة إكمال الصفحة تُحفظان وتُزامَنان دون ضغط، وعلامة «آخر قراءة» الخضراء تبين موضعك. والضغط على أي آية يثبّته يدوياً بدقة. النص بالرسم العثماني من AlQuran Cloud، وعلامات الجزء والحزب والربع من بيانات الصفحة نفسها.</p>
     <div class="row">
       <button id="nextPageText">الصفحة التالية ◀</button>
       <button class="ghost fix" id="setBookmarkText">وضع علامة هنا</button>
@@ -294,6 +333,23 @@ a{color:var(--gold2)}
 </section>
 </main>
 
+<div id="fsControls" aria-label="أزرار تحكم القراءة بملء الشاشة">
+  <div class="fsRow">
+    <button class="secondary fix" id="fsPrev">▶ السابقة</button>
+    <button class="secondary fix" id="fsFontMinus" aria-label="تصغير الخط">أ−</button>
+    <input id="fsFontRange" type="range" min="16" max="80" step="2" aria-label="حجم خط المصحف">
+    <span id="fsFontLabel"></span>
+    <button class="secondary fix" id="fsFontPlus" aria-label="تكبير الخط">أ+</button>
+    <button class="fix" id="fsNext">التالية ◀</button>
+  </div>
+  <div class="fsRow">
+    <button class="secondary fix" id="fsTajweed" aria-pressed="false">🎨 التجويد</button>
+    <button class="secondary fix" id="fsDim" aria-pressed="false">🌫️ التعتيم</button>
+    <button class="secondary fix" id="fsAutoScroll" aria-pressed="false">⏬ التمرير</button>
+    <button class="ghost fix" id="fsExit">✕ خروج</button>
+  </div>
+</div>
+
 <nav><div class="tabs">
   <button data-tab="home" class="active"><span class="ic">⌂</span>الرئيسية</button>
   <button data-tab="mushaf"><span class="ic">📖</span>المصحف</button>
@@ -374,7 +430,8 @@ function wirdToday(){const d=today();if(!S.wird[d])S.wird[d]={morning:{},evening
  const keys=Object.keys(S.wird).sort();while(keys.length>60){delete S.wird[keys.shift()]}return S.wird[d]}
 
 /* ---------- التنقل ---------- */
-function goto(tab){document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+function goto(tab){if(tab!=="mushaf"&&document.body.classList.contains("readingFs"))exitReading();
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
  $("tab-"+tab).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  window.scrollTo({top:0});if(tab==="mushaf")showPage(S.page,false);if(tab==="adhkar")renderAdhkar()}
@@ -425,6 +482,7 @@ function applyView(){
  $("textCard").style.display=text?"block":"none";
  $("imageCard").style.display=text?"none":"block";
  $("textMode").setAttribute("aria-pressed",text);$("imageMode").setAttribute("aria-pressed",!text);
+ document.body.classList.toggle("fsText",text);document.body.classList.toggle("fsImage",!text);
  $("reader").className="reader"+(S.settings.theme?" "+S.settings.theme:"");
  $("paperTheme").value=S.settings.theme||"";applyReaderPrefs();
 }
@@ -528,30 +586,46 @@ function applyReaderPrefs(){
  if(S.settings.font)$("reader").classList.add(S.settings.font);
  $("tajweedBtn").setAttribute("aria-pressed",!!S.settings.tajweed);
  $("dimBtn").setAttribute("aria-pressed",!!S.settings.dim);
+ $("fsTajweed").setAttribute("aria-pressed",!!S.settings.tajweed);
+ $("fsDim").setAttribute("aria-pressed",!!S.settings.dim);
  $("tajweedLegend").style.display=S.settings.tajweed?"block":"none";
  $("fontSelect").value=S.settings.font||"";
  $("scrollSpeed").value=String(S.settings.scrollSpeed||0.7);
 }
-$("tajweedBtn").onclick=()=>{S.settings.tajweed=!S.settings.tajweed;save();applyReaderPrefs();loadPageText(S.page);
- toast(S.settings.tajweed?"فُعّل التجويد الملون":"أُوقف التجويد الملون")};
-$("dimBtn").onclick=()=>{S.settings.dim=!S.settings.dim;save();applyReaderPrefs();
- toast(S.settings.dim?"وضع التعتيم للحفظ: اضغط الآية لإظهارها":"أُوقف التعتيم")};
+function toggleTajweed(){S.settings.tajweed=!S.settings.tajweed;save();applyReaderPrefs();loadPageText(S.page);
+ toast(S.settings.tajweed?"فُعّل التجويد الملون":"أُوقف التجويد الملون")}
+function toggleDim(){S.settings.dim=!S.settings.dim;save();applyReaderPrefs();
+ toast(S.settings.dim?"وضع التعتيم للحفظ: اضغط الآية لإظهارها":"أُوقف التعتيم")}
+$("tajweedBtn").onclick=toggleTajweed;$("fsTajweed").onclick=toggleTajweed;
+$("dimBtn").onclick=toggleDim;$("fsDim").onclick=toggleDim;
 $("fontSelect").onchange=e=>{S.settings.font=e.target.value;save();applyReaderPrefs()};
 $("scrollSpeed").onchange=e=>{S.settings.scrollSpeed=+e.target.value;save()};
 let autoScrollOn=false,autoScrollRaf=null,lastScrollT=0;
-function stopAutoScroll(){autoScrollOn=false;cancelAnimationFrame(autoScrollRaf);
- $("autoScrollBtn").setAttribute("aria-pressed","false");$("autoScrollBtn").textContent="⏬ تمرير تلقائي"}
-$("autoScrollBtn").onclick=()=>{
+function syncAutoScrollBtns(){
+ $("autoScrollBtn").setAttribute("aria-pressed",autoScrollOn);
+ $("autoScrollBtn").textContent=autoScrollOn?"⏸️ إيقاف التمرير":"⏬ تمرير تلقائي";
+ $("fsAutoScroll").setAttribute("aria-pressed",autoScrollOn);
+ $("fsAutoScroll").textContent=autoScrollOn?"⏸️ إيقاف التمرير":"⏬ التمرير"}
+function stopAutoScroll(){autoScrollOn=false;cancelAnimationFrame(autoScrollRaf);syncAutoScrollBtns()}
+function toggleAutoScroll(){
  if(autoScrollOn){stopAutoScroll();return}
- autoScrollOn=true;$("autoScrollBtn").setAttribute("aria-pressed","true");
- $("autoScrollBtn").textContent="⏸️ إيقاف التمرير";lastScrollT=performance.now();
+ autoScrollOn=true;syncAutoScrollBtns();lastScrollT=performance.now();
  const step=t=>{if(!autoScrollOn)return;
   const dt=Math.min(50,t-lastScrollT);lastScrollT=t;
   window.scrollBy(0,(S.settings.scrollSpeed||0.7)*dt/16);
   if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){stopAutoScroll();toast("وصلت إلى نهاية الصفحة");return}
   autoScrollRaf=requestAnimationFrame(step)};
- autoScrollRaf=requestAnimationFrame(step)};
-["touchstart","wheel"].forEach(ev=>window.addEventListener(ev,()=>{if(autoScrollOn)stopAutoScroll()},{passive:true}));
+ autoScrollRaf=requestAnimationFrame(step)}
+$("autoScrollBtn").onclick=toggleAutoScroll;$("fsAutoScroll").onclick=toggleAutoScroll;
+window.addEventListener("wheel",()=>{if(autoScrollOn)stopAutoScroll()},{passive:true});
+let touchStartY=null;
+window.addEventListener("touchstart",e=>{
+ touchStartY=e.touches&&e.touches[0]?e.touches[0].clientY:null;
+ /* خارج ملء الشاشة: أي لمس يوقف التمرير كما كان. داخله: اللمسة الخفيفة لإظهار التحكم لا توقفه */
+ if(autoScrollOn&&!document.body.classList.contains("readingFs"))stopAutoScroll()},{passive:true});
+window.addEventListener("touchmove",e=>{
+ if(!autoScrollOn||touchStartY===null||!e.touches||!e.touches[0])return;
+ if(Math.abs(e.touches[0].clientY-touchStartY)>24)stopAutoScroll()},{passive:true});
 function showPage(p,record=true){
  p=Math.max(1,Math.min(604,p|0||1));
  if(record&&p!==S.page){const k=S.khatma,d=today();
@@ -594,9 +668,78 @@ function renderBookmarks(){
   del.onclick=()=>{S.bookmarks=S.bookmarks.filter(x=>x!==p);if(S.bookmark===p)S.bookmark=S.bookmarks[0]||0;save();renderBookmarks()};
   d.append(go,del);box.appendChild(d)});
 }
-$("fontPlus").onclick=()=>{S.settings.fontSize=Math.min(48,S.settings.fontSize+2);applyFont();save()};
-$("fontMinus").onclick=()=>{S.settings.fontSize=Math.max(20,S.settings.fontSize-2);applyFont();save()};
-function applyFont(){document.documentElement.style.setProperty("--ayahSize",(S.settings.fontSize||30)+"px")}
+/* ---------- حجم الخط: درجات واسعة محفوظة ومزامنة ضمن الإعدادات ---------- */
+const FONT_MIN=16,FONT_MAX=80;
+let fontSaveTimer=null;
+function clampFont(v){v=Math.round((+v||30)/2)*2;return Math.max(FONT_MIN,Math.min(FONT_MAX,v))}
+function applyFont(){
+ S.settings.fontSize=clampFont(S.settings.fontSize);
+ document.documentElement.style.setProperty("--ayahSize",S.settings.fontSize+"px");
+ $("fontRange").value=S.settings.fontSize;$("fsFontRange").value=S.settings.fontSize;
+ $("fontSizeLabel").textContent=ar(S.settings.fontSize);
+ $("fsFontLabel").textContent="الخط "+ar(S.settings.fontSize)}
+function setFontSize(v,saveNow=true){
+ S.settings.fontSize=clampFont(v);applyFont();
+ if(saveNow)save();
+ else{clearTimeout(fontSaveTimer);fontSaveTimer=setTimeout(()=>save(),600)}}
+$("fontPlus").onclick=$("fsFontPlus").onclick=()=>setFontSize(S.settings.fontSize+4);
+$("fontMinus").onclick=$("fsFontMinus").onclick=()=>setFontSize(S.settings.fontSize-4);
+$("fontRange").oninput=e=>setFontSize(+e.target.value,false);
+$("fsFontRange").oninput=e=>{setFontSize(+e.target.value,false);showFsControls()};
+
+/* ---------- قراءة بملء الشاشة ---------- */
+let fsControlsTimer=null,nativeFs=false,tapStart=null;
+function showFsControls(){
+ if(!document.body.classList.contains("readingFs"))return;
+ document.body.classList.add("fsControlsOn");
+ clearTimeout(fsControlsTimer);
+ fsControlsTimer=setTimeout(()=>document.body.classList.remove("fsControlsOn"),3500)}
+function hideFsControls(){
+ clearTimeout(fsControlsTimer);document.body.classList.remove("fsControlsOn")}
+async function enterReading(){
+ goto("mushaf");applyView();applyFont();
+ document.body.classList.add("readingFs");
+ window.scrollTo({top:0});showFsControls();
+ toast("وضع القراءة بملء الشاشة: المس الشاشة لإظهار أزرار التحكم أو إخفائها");
+ /* ملء شاشة أصلي حيث يدعمه المتصفح (أندرويد وسطح المكتب)،
+    وعلى آيفون يكفي إخفاء الواجهة فتملأ الصفحة الشاشة داخل Safari أو التطبيق المثبت */
+ try{
+  const el=document.documentElement;
+  if(el.requestFullscreen&&!document.fullscreenElement){
+   await el.requestFullscreen();nativeFs=true}
+ }catch(e){nativeFs=false}
+}
+function exitReading(){
+ if(!document.body.classList.contains("readingFs"))return;
+ document.body.classList.remove("readingFs","fsControlsOn");
+ clearTimeout(fsControlsTimer);
+ if(document.fullscreenElement&&document.exitFullscreen)
+  document.exitFullscreen().catch(()=>{});
+ nativeFs=false;
+ setTimeout(()=>$(S.settings.view==="image"?"imageCard":"textCard").scrollIntoView({block:"start"}),60)}
+$("fsBtn").onclick=enterReading;
+$("fsExit").onclick=exitReading;
+$("fsNext").onclick=()=>{showPage(S.page+1);window.scrollTo({top:0});showFsControls()};
+$("fsPrev").onclick=()=>{showPage(S.page-1);window.scrollTo({top:0});showFsControls()};
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement&&nativeFs&&document.body.classList.contains("readingFs")){
+  nativeFs=false;exitReading()}});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&document.body.classList.contains("readingFs")&&!document.fullscreenElement)
+  exitReading()});
+/* لمسة خفيفة (لا تمرير) تبدّل ظهور التحكم العائم */
+document.addEventListener("pointerdown",e=>{
+ tapStart={x:e.clientX,y:e.clientY,t:Date.now()}});
+document.addEventListener("pointerup",e=>{
+ if(!document.body.classList.contains("readingFs")||!tapStart)return;
+ const dx=e.clientX-tapStart.x,dy=e.clientY-tapStart.y,dt=Date.now()-tapStart.t;
+ tapStart=null;
+ if(e.target.closest&&e.target.closest("#fsControls")){showFsControls();return}
+ if(Math.hypot(dx,dy)<12&&dt<500){
+  if(document.body.classList.contains("fsControlsOn"))hideFsControls();
+  else showFsControls()}});
+document.addEventListener("mousemove",()=>{
+ if(document.body.classList.contains("readingFs"))showFsControls()});
 
 /* ---------- الأذكار ---------- */
 let adhkarSet="morning";
